@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use UniSLME in your research, please cite it using the metadata below."
+title: "UniSLME: A Unified Post-Processing Tool for Photovoltaic Efficiency from First-Principles Calculations"
+authors:
+  - family-names: "Makhlouf"
+    given-names: "Sabir"
+    email: "sabir.makhlouf@gmail.com"
+version: "0.1.0"
+date-released: "2026-11-24"
+license: "MIT"
+keywords:
+  - photovoltaics
+  - SLME
+  - DFT
+  - WIEN2k
+  - VASP
+  - Quantum ESPRESSO
+  - solar cell efficiency

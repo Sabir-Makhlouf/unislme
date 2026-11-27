@@ -1,0 +1,19 @@
+\begin{table*}[htbp]
+\centering
+\caption{Benchmark validation of UniSLME against open-access NIST JARVIS-DFT (TB-mBJ) optical dielectric datasets ($R^2 = 0.999991$, $\mathrm{MAE} = 0.016\%$, $\mathrm{RMSE} = 0.021\%$).}
+\label{tab:unislme_benchmark}
+\begin{tabular}{lllrrrrrrrrr}
+\toprule
+& & & & & \multicolumn{3}{c}{JARVIS Parity ($L=50\,\mu\mathrm{m},\,293.15\,\mathrm{K}$)} & \multicolumn{4}{c}{Device Metrics ($L=1.0\,\mu\mathrm{m},\,300\,\mathrm{K}$)} \\
+\cmidrule(lr){6-8} \cmidrule(lr){9-12}
+Material & ID & Class & $E_g$ & $E_g^{\mathrm{da}}$ & SLME$_{\mathrm{ref}}$ & SLME$_{\mathrm{Uni}}$ & $|\Delta|$ & SLME & $J_{\mathrm{sc}}$ & $V_{\mathrm{oc}}$ & FF \\
+ & & & (eV) & (eV) & (\%) & (\%) & (\%) & (\%) & (mA/cm$^2$) & (V) & (\%) \\
+\midrule
+GaAs & JVASP-1174 & Direct (Cubic F-43m) & 1.321 & 1.321 & 33.73 & 33.73 & 0.00 & 33.10 & 35.08 & 1.064 & 88.76 \\
+GaP & JVASP-1393 & Indirect (Cubic F-43m) & 2.373 & 2.751 & 15.10 & 15.09 & 0.01 & 11.90 & 7.73 & 1.671 & 92.10 \\
+CdTe & JVASP-23 & Direct (Cubic F-43m) & 1.640 & 1.640 & 30.38 & 30.36 & 0.02 & 29.94 & 24.24 & 1.362 & 90.72 \\
+$\mathrm{CuInSe_2}$ & JVASP-8554 & Anisotropic (Tetragonal I-42d) & 0.644 & 0.644 & 21.27 & 21.31 & 0.04 & 20.48 & 59.85 & 0.437 & 78.37 \\
+$\mathrm{SrZrS_3}$ & JVASP-21271 & Perovskite (Orthorhombic Pnma) & 1.677 & 1.677 & 29.61 & 29.60 & 0.01 & 29.37 & 23.13 & 1.397 & 90.91 \\
+\bottomrule
+\end{tabular}
+\end{table*}

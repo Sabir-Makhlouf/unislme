@@ -1,0 +1,6 @@
+material,jid,material_class,eg_indir_eV,eg_dir_eV,slme_jarvis_ref_percent,slme_unislme_jarvis_protocol_percent,abs_error_percent,slme_1um_300K_percent,jsc_1um_300K_ma_cm2,voc_1um_300K_v,ff_1um_300K_percent
+GaAs,JVASP-1174,Direct (Cubic F-43m),1.321,1.321,33.73,33.7283,0.0017,33.0992,35.0753,1.0636,88.7594
+GaP,JVASP-1393,Indirect (Cubic F-43m),2.373,2.751,15.1,15.0934,0.0066,11.8961,7.7347,1.6705,92.1032
+CdTe,JVASP-23,Direct (Cubic F-43m),1.64,1.64,30.38,30.3579,0.0221,29.94,24.2392,1.362,90.7231
+CuInSe2,JVASP-8554,Anisotropic (Tetragonal I-42d),0.644,0.644,21.27,21.3084,0.0384,20.4808,59.8492,0.4368,78.3744
+SrZrS3,JVASP-21271,Perovskite (Orthorhombic Pnma),1.677,1.677,29.61,29.5977,0.0123,29.3652,23.1335,1.3969,90.9053

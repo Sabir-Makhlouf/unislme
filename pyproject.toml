@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unislme"
+version = "0.1.0"
+description = "Unified SLME and Photovoltaic Post-Processor for WIEN2k, VASP, Quantum ESPRESSO, and Generic DFT codes"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+  {name = "Dr. Sabir Makhlouf", email = "sabir.makhlouf@gmail.com"}
+]
+maintainers = [
+  {name = "Dr. Sabir Makhlouf", email = "sabir.makhlouf@gmail.com"}
+]
+keywords = [
+  "photovoltaics",
+  "SLME",
+  "Shockley-Queisser",
+  "DFT",
+  "WIEN2k",
+  "VASP",
+  "Quantum ESPRESSO",
+  "solar cell",
+  "optical properties"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Chemistry"
+]
+dependencies = [
+  "numpy>=1.21",
+  "scipy>=1.8",
+  "matplotlib>=3.5"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "build>=0.10"
+]
+
+[project.scripts]
+unislme = "unislme.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["unislme*"]
+
+[tool.setuptools.package-data]
+unislme = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

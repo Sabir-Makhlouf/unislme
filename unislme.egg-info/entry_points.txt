@@ -1,0 +1,2 @@
+[console_scripts]
+unislme = unislme.cli:main

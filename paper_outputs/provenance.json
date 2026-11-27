@@ -1,0 +1,177 @@
+{
+  "generated_utc": "2026-11-24T23:40:04.815354+00:00",
+  "tool": "UniSLME v0.1.0 (Dr. Sabir Makhlouf)",
+  "references": [
+    {
+      "citation": "L. Yu and A. Zunger, Phys. Rev. Lett. 108, 068701 (2012)",
+      "doi": "10.1103/PhysRevLett.108.068701"
+    },
+    {
+      "citation": "K. Choudhary et al., Chem. Mater. 31, 5900-5908 (2019)",
+      "doi": "10.1021/acs.chemmater.9b02166"
+    },
+    {
+      "citation": "K. Choudhary et al., npj Comput. Mater. 6, 173 (2020)",
+      "doi": "10.1038/s41524-020-00440-1"
+    }
+  ],
+  "validation_metrics": {
+    "r2": 0.9999907325597335,
+    "mae": 0.016219999999999145,
+    "rmse": 0.020788025399252556
+  },
+  "materials": [
+    {
+      "material": "GaAs",
+      "jid": "JVASP-1174",
+      "material_class": "Direct (Cubic F-43m)",
+      "database": "NIST JARVIS-DFT (dft_3d)",
+      "xml_url": "https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1174",
+      "optimade_url": "https://jarvis.nist.gov/optimade/jarvisdft/v1/structures?filter=id%3D%22dft_3d_JVASP-1174%22",
+      "raw_figshare_archives": "FD-ELAST,JVASP-1174.zip,https://ndownloader.figshare.com/files/22975670;DFPT,JVASP-1174.zip,https://ndownloader.figshare.com/files/22941941;OPT-LOPTICS,JVASP-1174.zip,https://ndownloader.figshare.com/files/24036143;OPT-Bandst,JVASP-1174.zip,https://ndownloader.figshare.com/files/23713634;TBMBJ,JVASP-1174.zip,https://ndownloader.figshare.com/files/23572304;DFT-SCF,JVASP-1174.zip,https://ndownloader.figshare.com/files/23127503;",
+      "metadata": {
+        "formula": "GaAs",
+        "space_group": "F-43m",
+        "space_group_number": "216",
+        "crystal_system": "cubic",
+        "functional": "OptB88vdW",
+        "icsd": "43424,107946,656314,657341,600516,41674,53964,167764,43359,610533,610534,610535,610536,610537,610538,610539,610540,610541,610543,610545,610546,610547,67786,41981"
+      },
+      "opto_indir_gap_eV": 1.321,
+      "opto_dir_gap_eV": 1.321,
+      "jarvis_solar_slme_percent": 33.73,
+      "jarvis_solar_sq_percent": 33.43,
+      "unislme_jarvis_protocol_percent": 33.7283,
+      "unislme_1um_300K_percent": 33.0992
+    },
+    {
+      "material": "GaP",
+      "jid": "JVASP-1393",
+      "material_class": "Indirect (Cubic F-43m)",
+      "database": "NIST JARVIS-DFT (dft_3d)",
+      "xml_url": "https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-1393",
+      "optimade_url": "https://jarvis.nist.gov/optimade/jarvisdft/v1/structures?filter=id%3D%22dft_3d_JVASP-1393%22",
+      "raw_figshare_archives": "FD-ELAST,JVASP-1393.zip,https://ndownloader.figshare.com/files/22975886;DFPT,JVASP-1393.zip,https://ndownloader.figshare.com/files/22942106;OPT-LOPTICS,JVASP-1393.zip,https://ndownloader.figshare.com/files/24036923;OPT-Bandst,JVASP-1393.zip,https://ndownloader.figshare.com/files/23714063;TBMBJ,JVASP-1393.zip,https://ndownloader.figshare.com/files/23572727;DFT-SCF,JVASP-1393.zip,https://ndownloader.figshare.com/files/23127776;",
+      "metadata": {
+        "formula": "GaP",
+        "space_group": "F-43m",
+        "space_group_number": "216",
+        "crystal_system": "cubic",
+        "functional": "OptB88vdW",
+        "icsd": "77088,635039,635035,635040,635041,67785,53963,41676,103795,635030,635033,635032,57305,635034,77087,635036,600511"
+      },
+      "opto_indir_gap_eV": 2.373,
+      "opto_dir_gap_eV": 2.751,
+      "jarvis_solar_slme_percent": 15.1,
+      "jarvis_solar_sq_percent": 15.01,
+      "unislme_jarvis_protocol_percent": 15.0934,
+      "unislme_1um_300K_percent": 11.8961
+    },
+    {
+      "material": "CdTe",
+      "jid": "JVASP-23",
+      "material_class": "Direct (Cubic F-43m)",
+      "database": "NIST JARVIS-DFT (dft_3d)",
+      "xml_url": "https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-23",
+      "optimade_url": "https://jarvis.nist.gov/optimade/jarvisdft/v1/structures?filter=id%3D%22dft_3d_JVASP-23%22",
+      "raw_figshare_archives": "FD-ELAST,JVASP-23.zip,https://ndownloader.figshare.com/files/22974788;DFPT,JVASP-23.zip,https://ndownloader.figshare.com/files/22941374;OPT-LOPTICS,JVASP-23.zip,https://ndownloader.figshare.com/files/24034262;OPT-Bandst,JVASP-23.zip,https://ndownloader.figshare.com/files/23711774;TBMBJ,JVASP-23.zip,https://ndownloader.figshare.com/files/23569916;DFT-SCF,JVASP-23.zip,https://ndownloader.figshare.com/files/23125382;WANN,JVASP-23.zip,https://ndownloader.figshare.com/files/23102555;",
+      "metadata": {
+        "formula": "CdTe",
+        "space_group": "F-43m",
+        "space_group_number": "216",
+        "crystal_system": "cubic",
+        "functional": "OptB88vdW",
+        "icsd": "620529,659206,659219,161692,161693,658983,604599,43712,602945,180935,620535,108238,93944,620537,620516,165086,620511,620512,620513,620514,620515,31844,620517,620519,52840,603115,181732,620527,620520,620530,620531,620533,93942,93943,620536,93945,620538,620540,620542"
+      },
+      "opto_indir_gap_eV": 1.64,
+      "opto_dir_gap_eV": 1.64,
+      "jarvis_solar_slme_percent": 30.38,
+      "jarvis_solar_sq_percent": 30.14,
+      "unislme_jarvis_protocol_percent": 30.3579,
+      "unislme_1um_300K_percent": 29.94
+    },
+    {
+      "material": "CuInSe2",
+      "jid": "JVASP-8554",
+      "material_class": "Anisotropic (Tetragonal I-42d)",
+      "database": "NIST JARVIS-DFT (dft_3d)",
+      "xml_url": "https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-8554",
+      "optimade_url": "https://jarvis.nist.gov/optimade/jarvisdft/v1/structures?filter=id%3D%22dft_3d_JVASP-8554%22",
+      "raw_figshare_archives": "FD-ELAST,JVASP-8554.zip,https://ndownloader.figshare.com/files/22980767;DFPT,JVASP-8554.zip,https://ndownloader.figshare.com/files/22946000;OPT-LOPTICS,JVASP-8554.zip,https://ndownloader.figshare.com/files/24223859;OPT-Bandst,JVASP-8554.zip,https://ndownloader.figshare.com/files/23723852;TBMBJ,JVASP-8554.zip,https://ndownloader.figshare.com/files/23606084;DFT-SCF,JVASP-8554.zip,https://ndownloader.figshare.com/files/23175569;",
+      "metadata": {
+        "formula": "InCuSe2",
+        "space_group": "I-42d",
+        "space_group_number": "122",
+        "crystal_system": "tetragonal",
+        "functional": "OptB88vdW",
+        "icsd": "628096,657666,628099,628103,86870,250247,628106,628110,86872,600583,628101,70051,154405,154406,154407,154408,154409,73351,656942,84027,169046,28740,602951,656270,247510,86871,91864,86873,659042,628091,154983,68334,628115,628086,628089,603515,628094"
+      },
+      "opto_indir_gap_eV": 0.644,
+      "opto_dir_gap_eV": 0.644,
+      "jarvis_solar_slme_percent": 21.27,
+      "jarvis_solar_sq_percent": 20.91,
+      "unislme_jarvis_protocol_percent": 21.3084,
+      "unislme_1um_300K_percent": 20.4808
+    },
+    {
+      "material": "SrZrS3",
+      "jid": "JVASP-21271",
+      "material_class": "Perovskite (Orthorhombic Pnma)",
+      "database": "NIST JARVIS-DFT (dft_3d)",
+      "xml_url": "https://www.ctcms.nist.gov/~knc6/static/JARVIS-DFT/JVASP-21271",
+      "optimade_url": "https://jarvis.nist.gov/optimade/jarvisdft/v1/structures?filter=id%3D%22dft_3d_JVASP-21271%22",
+      "raw_figshare_archives": "FD-ELAST,JVASP-21271.zip,https://ndownloader.figshare.com/files/23047952;OPT-LOPTICS,JVASP-21271.zip,https://ndownloader.figshare.com/files/24278447;OPT-Bandst,JVASP-21271.zip,https://ndownloader.figshare.com/files/23836592;TBMBJ,JVASP-21271.zip,https://ndownloader.figshare.com/files/23619620;DFT-SCF,JVASP-21271.zip,https://ndownloader.figshare.com/files/23282702;",
+      "metadata": {
+        "formula": "SrZrS3",
+        "space_group": "Pnma",
+        "space_group_number": "62",
+        "crystal_system": "orthorhombic",
+        "functional": "OptB88vdW",
+        "icsd": "154104,23287"
+      },
+      "opto_indir_gap_eV": 1.677,
+      "opto_dir_gap_eV": 1.677,
+      "jarvis_solar_slme_percent": 29.61,
+      "jarvis_solar_sq_percent": 29.37,
+      "unislme_jarvis_protocol_percent": 29.5977,
+      "unislme_1um_300K_percent": 29.3652
+    }
+  ],
+  "nomad_interoperability_showcase": {
+    "nomad_query_audit": {
+      "wien2k_total_entries": 3807,
+      "wien2k_indexed_band_gap_entries": 0,
+      "wien2k_epsilon_entries_found": 36,
+      "wien2k_epsilon_entries_in_0p5_to_2p5_eV": 0,
+      "qe_indexed_band_gap_entries": 0,
+      "notes": "NOMAD metadata does not index electronic band_gap for WIEN2k (0/3807) or Quantum Espresso (0/134468). Inspecting .scf :GAP across WIEN2k .epsilon entries shows all indexed WIEN2k .epsilon datasets in NOMAD are wide-gap oxides (Eg >= 3.041 eV); no QE epsilon.x (epsr_*/epsi_*) outputs were found in NOMAD QE uploads. Selected the lowest-gap non-metallic WIEN2k .epsilon entry from NOMAD with exact :GAP extracted from its paired .scf file."
+    },
+    "code": "WIEN2k",
+    "entry_id": "cGInlR6MvRudK_RTlofIAYy79dJz",
+    "upload_id": "X78d1GK-QJGbpM9y0sgY2w",
+    "upload_name": "SiTiO2-am-WIENrelax.zip",
+    "formula": "O64Si21Ti11",
+    "eg_eV": 3.076,
+    "eg_da_eV": 3.076,
+    "nomad_url": "https://nomad-lab.eu/prod/v1/gui/entry/id/cGInlR6MvRudK_RTlofIAYy79dJz",
+    "nomad_api_url": "https://nomad-lab.eu/prod/v1/api/v1/entries/cGInlR6MvRudK_RTlofIAYy79dJz",
+    "raw_epsilon_url": "https://nomad-lab.eu/prod/v1/api/v1/uploads/X78d1GK-QJGbpM9y0sgY2w/raw/SiTiO2-am-WIENrelax/0.65625/7x7x7k_7.5Rk_mBJkol/7x7x7k_7.5Rk_mBJkol.epsilon",
+    "raw_scf_url": "https://nomad-lab.eu/prod/v1/api/v1/uploads/X78d1GK-QJGbpM9y0sgY2w/raw/SiTiO2-am-WIENrelax/0.65625/7x7x7k_7.5Rk_mBJkol/7x7x7k_7.5Rk_mBJkol.scf",
+    "local_file": "examples/wien2k_case.epsilon",
+    "verification": {
+      "no_intraband_in_header": true,
+      "low_energy_eps_real": [
+        2.70043,
+        2.74176,
+        2.70292
+      ],
+      "low_energy_eps_real_positive": true
+    },
+    "slme_1um_300K_iso_percent": 1.1875,
+    "jsc_1um_300K_iso_ma_cm2": 0.4638,
+    "voc_1um_300K_iso_v": 2.7063,
+    "ff_1um_300K_iso_percent": 94.645,
+    "showcase_figure": "paper_outputs/fig_wien2k_showcase.png",
+    "showcase_csv": "paper_outputs/wien2k_summary.csv"
+  }
+}
