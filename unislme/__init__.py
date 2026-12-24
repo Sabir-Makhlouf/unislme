@@ -2,16 +2,16 @@
 
 Author : Dr. Sabir Makhlouf (sabir.makhlouf@gmail.com), LMSSEF Laboratory,
          University of Larbi Ben M'hidi, Oum El Bouaghi 04000, Algeria
-License: MIT   DOI: 10.5281/zenodo.24587150
+License: MIT   DOI: 10.5281/zenodo.25614824
 """
 __version__ = "0.2.0"
 __author__ = "Sabir Makhlouf"
-__doi__ = "10.5281/zenodo.24587150"
+__doi__ = "10.5281/zenodo.25614824"
 
 CITATION = (
     "S. Makhlouf, unislme v0.2.0: WIEN2k-native Spectroscopic Limited Maximum Efficiency (SLME) "
     "and extended detailed-balance photovoltaic analysis, Zenodo (2026). "
-    "https://doi.org/10.5281/zenodo.24587150"
+    "https://doi.org/10.5281/zenodo.25614824"
 )
 BIBTEX = """@software{makhlouf_unislme_2026,
   author    = {Makhlouf, Sabir},
@@ -19,7 +19,7 @@ BIBTEX = """@software{makhlouf_unislme_2026,
   version   = {0.2.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24587150},
+  doi       = {10.5281/zenodo.25614824},
   url       = {https://github.com/Sabir-Makhlouf/unislme}
 }"""
 

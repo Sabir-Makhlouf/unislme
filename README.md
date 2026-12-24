@@ -6,7 +6,7 @@
 - **Author:** Dr. Sabir Makhlouf (`sabir.makhlouf@gmail.com`)
 - **Affiliation:** LMSSEF Laboratory, Department of Material Sciences, University of Larbi Ben M'hidi, Oum El Bouaghi, 04000, Algeria
 - **License:** MIT
-- **DOI:** [10.5281/zenodo.24587150](https://doi.org/10.5281/zenodo.24587150)
+- **DOI:** [10.5281/zenodo.25614824](https://doi.org/10.5281/zenodo.25614824)
 - **Repository:** https://github.com/Sabir-Makhlouf/unislme
 
 ## Overview
@@ -68,7 +68,7 @@ python -m build
   version   = {0.2.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24587150},
+  doi       = {10.5281/zenodo.25614824},
   url       = {https://github.com/Sabir-Makhlouf/unislme}
 }
 ```
