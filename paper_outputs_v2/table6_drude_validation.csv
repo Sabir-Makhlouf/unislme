@@ -1,0 +1,12 @@
+case,source,truth,detected,outcome,header_intraband_flag,header_wp_eV,eps1_lowE,eps2_lowE,eps2_divergence_ratio,reasons
+GaAs (TB-mBJ),GaAs_mBJ/run.epsilon,semiconductor,semiconductor,TN,False,,9.07867,0.0889271,0.7762639492,none
+Si (TB-mBJ),Si_mBJ/run.epsilon,semiconductor,semiconductor,TN,False,,9.84514,0.0960836,0.790874455,none
+CdTe (TB-mBJ),CdTe_mBJ/run.epsilon,semiconductor,semiconductor,TN,False,,5.95848,0.048626,0.796720507,none
+GaP (TB-mBJ),GaP_mBJ/run.epsilon,semiconductor,semiconductor,TN,False,,7.78015,0.0633927,0.8169481831,none
+CuInSe2 (TB-mBJ),CuInSe2_mBJ/run.epsilon,semiconductor,semiconductor,TN,False,,7.646486667,0.0930523,0.5906286006,none
+GaAs (PBE),GaAs_PBE/run.epsilon,semiconductor,semiconductor,TN,False,,12.769,0.187761,0.5048552009,none
+Al (Drude metal),Metallic_Drude/Al_Drude.epsilon,metal,metal,TP,True,11.75,-13522.9,99605.9,757.0196236,"header: intraband (Drude) terms added, w_p=11.75; eps1(E_min)=-1.35e+04 < 0; eps2 diverges at low E (eps2(E_min)=9.96e+04, ratio=757)"
+"Al, header stripped (data-only)",synthetic from Metallic_Drude,metal,metal,TP,False,,-13522.9,99605.9,757.0196236,"eps1(E_min)=-1.35e+04 < 0; eps2 diverges at low E (eps2(E_min)=9.96e+04, ratio=757)"
+"weak metal (w_p=0.3 eV, eps_inf>0)",synthetic,metal,metal,TP,False,,-2.066515998,64.92775404,371.5709432,"eps1(E_min)=-2.07 < 0; eps2 diverges at low E (eps2(E_min)=64.9, ratio=372)"
+narrow-gap semiconductor (Eg=0.3 eV),synthetic,semiconductor,semiconductor,TN,False,,82.6133846,0.7517718939,0.01004836002,none
+heavy Lorentzian smearing (gamma=0.5 eV),synthetic,semiconductor,semiconductor,TN,False,,11.84907572,0.04381004644,0.02311104999,none

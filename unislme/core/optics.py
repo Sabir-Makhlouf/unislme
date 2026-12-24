@@ -1,165 +1,89 @@
-"""Core optical property calculations from complex dielectric tensors."""
-
+"""Optical constants and scissor operators (rigid and differential Kramers-Kronig)."""
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Literal
-
 import numpy as np
-from scipy import constants
+from scipy import constants as C
 
-from .validator import validate_optical_data
-
-DirectionType = Literal["iso", "x", "y", "z"]
-_AXIS_INDEX = {"x": 0, "y": 1, "z": 2}
-_FOUR_PI_E_OVER_HC = (4.0 * np.pi * constants.e) / (constants.h * constants.c)
+HBAR_C_EV_CM = C.hbar * C.c / C.e * 100.0  # eV * cm
 
 
-@dataclass
-class OpticalData:
-    """Container for DFT frequency-dependent complex dielectric tensor data.
+def optical_constants(energy_ev, eps_real, eps_imag) -> dict:
+    """n, k, absorption coefficient alpha [cm^-1] and normal-incidence R."""
+    E = np.asarray(energy_ev, float)
+    e1 = np.asarray(eps_real, float)
+    e2 = np.asarray(eps_imag, float)
+    mod = np.hypot(e1, e2)
+    n = np.sqrt(np.maximum((mod + e1) / 2.0, 0.0))
+    k = np.sqrt(np.maximum((mod - e1) / 2.0, 0.0))
+    alpha = 2.0 * E * k / HBAR_C_EV_CM
+    R = ((n - 1.0) ** 2 + k ** 2) / ((n + 1.0) ** 2 + k ** 2)
+    return {"energy_ev": E, "n": n, "k": k, "alpha_cm": alpha, "R": R}
 
-    Attributes
-    ----------
-    energy : np.ndarray
-        Photon energy grid in eV, shape ``(N,)``.
-    eps_real : np.ndarray
-        Real part of the dielectric tensor along (xx, yy, zz), shape ``(N, 3)``.
-    eps_imag : np.ndarray
-        Imaginary part of the dielectric tensor along (xx, yy, zz), shape ``(N, 3)``.
-    eg : float
-        Fundamental (electronic) band gap in eV.
-    eg_da : float
-        Direct-allowed optical band gap in eV.
+
+def kk_real_from_imag(energy_ev, eps_imag) -> np.ndarray:
+    """(2/pi) P.V. int_0^{E_max} E' eps_imag(E') / (E'^2 - E^2) dE' on the same grid.
+
+    Singularity-subtracted quadrature: the regular part is integrated with the
+    trapezoidal rule (diagonal = analytic limit) and the singular part
+    E g(E) P.V. int dE'/(E'^2-E^2) = g(E)/2 ln|(E_max-E)/(E_max+E)| analytically.
     """
-
-    energy: np.ndarray
-    eps_real: np.ndarray
-    eps_imag: np.ndarray
-    eg: float
-    eg_da: float
-
-
-@dataclass
-class OpticalProperties:
-    """Derived linear optical properties along a selected crystallographic direction."""
-
-    energy: np.ndarray
-    eps_real: np.ndarray
-    eps_imag: np.ndarray
-    n: np.ndarray
-    k: np.ndarray
-    alpha_m: np.ndarray
-    alpha_cm: np.ndarray
-    reflectivity: np.ndarray
-    eg: float
-    eg_da: float
-    direction: str
-    scissor_ev: float
-
-
-def select_dielectric_components(
-    data: OpticalData,
-    direction: DirectionType = "iso",
-) -> tuple[np.ndarray, np.ndarray]:
-    """Extract directional or isotropic-averaged ``(eps_real, eps_imag)`` arrays."""
-    dir_key = direction.lower()
-    if dir_key == "iso":
-        eps_r = np.mean(data.eps_real, axis=1)
-        eps_i = np.mean(data.eps_imag, axis=1)
-    elif dir_key in _AXIS_INDEX:
-        idx = _AXIS_INDEX[dir_key]
-        eps_r = data.eps_real[:, idx]
-        eps_i = data.eps_imag[:, idx]
+    E = np.asarray(energy_ev, float)
+    g = np.asarray(eps_imag, float)
+    if E[0] > 0:
+        x = np.concatenate([[0.0], E])
+        gx = np.concatenate([[g[0]], g])
+        off = 1
     else:
-        raise ValueError(
-            f"Invalid direction '{direction}'. Expected one of 'iso', 'x', 'y', 'z'."
-        )
-    return eps_r, eps_i
+        x, gx, off = E, g, 0
+    xg = x * gx
+    dxg = np.gradient(xg, x)
+    Ei = E[:, None]
+    num = xg[None, :] - (E * g)[:, None]
+    den = x[None, :] ** 2 - Ei ** 2
+    with np.errstate(divide="ignore", invalid="ignore"):
+        F = num / den
+    idx = np.arange(E.size)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        F[idx, idx + off] = np.where(E > 0, dxg[idx + off] / (2.0 * E), 0.0)
+    F[~np.isfinite(F)] = 0.0
+    reg = np.trapezoid(F, x, axis=1)
+    emax = x[-1]
+    half = 0.5 * np.min(np.diff(x))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        sing = 0.5 * g * np.log(np.maximum(np.abs(emax - E), half) / (emax + E))
+    return (2.0 / np.pi) * (reg + sing)
 
 
-def compute_optical_constants(
-    energy_ev: np.ndarray,
-    eps_real: np.ndarray,
-    eps_imag: np.ndarray,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Compute ``(n, k, alpha_m, alpha_cm, reflectivity)`` from dielectric arrays.
+def apply_scissor(energy_ev, eps_real, eps_imag, scissor_ev: float, eg_old_ev: float,
+                  mode: str = "kk", rescale_matrix_elements: bool = True) -> dict:
+    """Scissor-shift a WIEN2k dielectric function.
 
-    Uses exact SI physical constants from ``scipy.constants``:
-    - ``n = sqrt((|eps| + eps_1) / 2)``
-    - ``k = sqrt((|eps| - eps_1) / 2)``
-    - ``R = ((n - 1)^2 + k^2) / ((n + 1)^2 + k^2)``
-    - ``alpha_m = (4 * pi * E_eV * e / (h * c)) * k``
+    ``mode="kk"``   Differential Kramers-Kronig (Delta-KK):
+        eps2_new(E) = eps2(E - D) * ((E - D)/E)^2  [if rescale], 0 below Eg_new
+        eps1_new(E) = eps1(E) + (2/pi) P.V. int E'(eps2_new - eps2)/(E'^2 - E^2) dE'
+        which keeps WIEN2k's high-energy background (finite EMAX) intact.
+    ``mode="rigid"`` rigid translation of both eps1 and eps2 by D.
     """
-    e_ev = np.asarray(energy_ev, dtype=np.float64)
-    er = np.asarray(eps_real, dtype=np.float64)
-    ei = np.maximum(np.asarray(eps_imag, dtype=np.float64), 0.0)
-
-    eps_mag = np.hypot(er, ei)
-    n = np.sqrt(np.maximum(0.5 * (eps_mag + er), 0.0))
-    k = np.sqrt(np.maximum(0.5 * (eps_mag - er), 0.0))
-
-    denom = (n + 1.0) ** 2 + k ** 2
-    reflectivity = np.where(denom > 0.0, ((n - 1.0) ** 2 + k ** 2) / denom, 0.0)
-
-    alpha_m = np.maximum(_FOUR_PI_E_OVER_HC * np.maximum(e_ev, 0.0) * k, 0.0)
-    alpha_cm = alpha_m * 1.0e-2
-    return n, k, alpha_m, alpha_cm, reflectivity
-
-
-def compute_optical_properties(
-    data: OpticalData,
-    direction: DirectionType = "iso",
-    scissor_ev: float = 0.0,
-    shift_gaps: bool = True,
-) -> OpticalProperties:
-    """Validate optical data, apply direction & scissor shift, and compute optical constants.
-
-    Parameters
-    ----------
-    data : OpticalData
-        Raw dielectric data container.
-    direction : {'iso', 'x', 'y', 'z'}, default 'iso'
-        Crystallographic direction or isotropic trace average.
-    scissor_ev : float, default 0.0
-        Rigid energy scissor shift in eV (positive or negative).
-    shift_gaps : bool, default True
-        Whether to shift ``eg`` and ``eg_da`` by ``scissor_ev`` along with the
-        spectrum grid. Set ``False`` when ``eg`` / ``eg_da`` already represent
-        target gaps and only the spectral energy axis should be shifted.
-    """
-    clean = validate_optical_data(data)
-    eps_r, eps_i = select_dielectric_components(clean, direction=direction)
-
-    scissor = float(scissor_ev)
-    energy = clean.energy + scissor
-    if scissor < 0.0:
-        pos_mask = energy >= 0.0
-        if np.sum(pos_mask) < 2:
-            raise ValueError(
-                f"Scissor shift of {scissor} eV leaves fewer than 2 non-negative energy points."
-            )
-        energy = energy[pos_mask]
-        eps_r = eps_r[pos_mask]
-        eps_i = eps_i[pos_mask]
-
-    eg = max(0.0, clean.eg + scissor) if shift_gaps else clean.eg
-    eg_da = max(eg, clean.eg_da + scissor) if shift_gaps else clean.eg_da
-
-    n, k, alpha_m, alpha_cm, reflectivity = compute_optical_constants(
-        energy, eps_r, eps_i
-    )
-    return OpticalProperties(
-        energy=energy,
-        eps_real=eps_r,
-        eps_imag=eps_i,
-        n=n,
-        k=k,
-        alpha_m=alpha_m,
-        alpha_cm=alpha_cm,
-        reflectivity=reflectivity,
-        eg=eg,
-        eg_da=eg_da,
-        direction=direction.lower(),
-        scissor_ev=scissor,
-    )
+    E = np.asarray(energy_ev, float)
+    e1 = np.asarray(eps_real, float)
+    e2 = np.asarray(eps_imag, float)
+    D = float(scissor_ev)
+    eg_new = float(eg_old_ev) + D
+    info = {"mode": mode, "scissor_ev": D, "eg_old_ev": float(eg_old_ev), "eg_new_ev": eg_new,
+            "rescale_matrix_elements": bool(rescale_matrix_elements and mode == "kk")}
+    if D == 0.0:
+        return {**info, "eps_real": e1.copy(), "eps_imag": e2.copy(), "delta_eps_real": np.zeros_like(e1)}
+    Eold = E - D
+    if mode == "rigid":
+        e1n = np.interp(Eold, E, e1, left=e1[0], right=e1[-1])
+        e2n = np.interp(Eold, E, e2, left=0.0, right=0.0)
+        return {**info, "eps_real": e1n, "eps_imag": e2n, "delta_eps_real": e1n - e1}
+    if mode != "kk":
+        raise ValueError("scissor_mode must be 'kk' or 'rigid'")
+    e2n = np.interp(Eold, E, e2, left=0.0, right=0.0)
+    if rescale_matrix_elements:
+        fac = np.where(Eold > 0, (np.clip(Eold, 0, None) / E) ** 2, 0.0)
+        e2n = e2n * fac
+    e2n[E < eg_new] = 0.0
+    de1 = kk_real_from_imag(E, e2n - e2)
+    return {**info, "eps_real": e1 + de1, "eps_imag": e2n, "delta_eps_real": de1}

@@ -1,0 +1,7 @@
+material,epsilon_file,functional,crystal_SG,Eg_eV,Eg_scf_eV,Eg_da_eV,gap_type,E_alpha_1e4_eV,RKmax,RKM_scf,Ecut_Ry,kmesh_optics,n_kpoints_energy,EMAX_in1_Ry,gamma_eV,SOC,n_tensor_components,ValidationReport,functional_detected_scf,SG_struct,inop_Emax_Ry,crosschecks_ok
+GaAs (TB-mBJ),run.epsilon,TB-mBJ,Cubic F-43m (#216),1.7104,1.71,1.7104,Direct,1.78235,7,6.96,-6,10x10x10,47,1.5,0.1,False,1,"999 pts, unmodified, non-metal",TB-mBJ,216,3,True
+Si (TB-mBJ),run.epsilon,TB-mBJ,Cubic Fd-3m (#227),1.2048,1.205,3.1645,Indirect,2.02725,7,6.93,-6,10x10x10,47,1.5,0.1,False,1,"999 pts, unmodified, non-metal",TB-mBJ,227,3,True
+CdTe (TB-mBJ),run.epsilon,TB-mBJ,Cubic F-43m (#216),2.0528,2.053,2.0528,Direct,2.10888,7,6.81,-6,10x10x10,47,1.5,0.1,False,1,"999 pts, unmodified, non-metal",TB-mBJ,216,3,True
+GaP (TB-mBJ),run.epsilon,TB-mBJ,Cubic F-43m (#216),2.2942,2.294,3.0501,Indirect,2.43542,7,6.9,-6,10x10x10,47,1.5,0.1,False,1,"999 pts, unmodified, non-metal",TB-mBJ,216,3,True
+CuInSe2 (TB-mBJ),run.epsilon,TB-mBJ,Tetragonal I-42d (#122),0.8568,0.857,0.8606,Indirect,0.966,7,7,-6,7x7x7,40,1.5,0.1,False,2,"999 pts, unmodified, non-metal",TB-mBJ,122,3,True
+GaAs (PBE),run.epsilon,PBE,Cubic F-43m (#216),0.5043,0.504,0.5043,Direct,0.80274,7,6.96,-6,10x10x10,47,1.5,0.1,False,1,"999 pts, unmodified, non-metal",PBE,216,3,True

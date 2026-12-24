@@ -1,31 +1,8 @@
-"""Core physics engine for UniSLME."""
-
-from .optics import (
-    DirectionType,
-    OpticalData,
-    OpticalProperties,
-    compute_optical_constants,
-    compute_optical_properties,
-    select_dielectric_components,
+"""Core physics: validation, optics, detailed balance, sweeps."""
+from .optics import apply_scissor, kk_real_from_imag, optical_constants  # noqa: F401
+from .slme import (  # noqa: F401
+    SLMEResult, blackbody_photon_flux, calculate_slme, efficiency_from_absorptivity, load_spectrum,
+    sq_limit_analytic, sq_limit_numeric, yu_zunger_fr,
 )
-from .slme import BackReflectorType, SLMEResult, SpectrumType, calculate_slme, load_spectrum
-from .sweep import MetricType, SweepResult, run_2d_sweep
-from .validator import validate_optical_data
-
-__all__ = [
-    "BackReflectorType",
-    "DirectionType",
-    "MetricType",
-    "OpticalData",
-    "OpticalProperties",
-    "SLMEResult",
-    "SpectrumType",
-    "SweepResult",
-    "calculate_slme",
-    "compute_optical_constants",
-    "compute_optical_properties",
-    "load_spectrum",
-    "run_2d_sweep",
-    "select_dielectric_components",
-    "validate_optical_data",
-]
+from .sweep import sweep_2d, sweep_thickness  # noqa: F401
+from .validator import ValidationReport, validate_optical_data  # noqa: F401

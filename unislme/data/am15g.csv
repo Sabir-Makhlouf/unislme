@@ -1,3 +1,5 @@
+# ASTM G173-03 reference spectrum, global tilt 37 deg (AM1.5G). Source: NREL ASTMG173 (SMARTS v2.9.2)
+# columns: wavelength_nm, irradiance_W_m2_nm
 wavelength_nm,irradiance_W_m2_nm
 280,4.730900e-23
 280.5,1.230700e-21

@@ -1,0 +1,15 @@
+# مجلدات النسخ الاحتياطي والاختبار المؤقتة
+.backup_before_citation_upgrade_*/
+_tmp_verify_check/
+_tmp_ras_clone/
+
+# الإعدادات المحلية (قد تحوي بريدك أو مسار جهازك أو مفاتيح لاحقًا)
+.agents/mcp_config.json
+.env
+
+# مخلفات بايثون والمسودات الخاصة (فعّلها إن كان المستودع عامًا)
+__pycache__/
+.venv/
+*.pyc
+.backup_*/
+_tmp_*/

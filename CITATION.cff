@@ -1,18 +1,23 @@
 cff-version: 1.2.0
-message: "If you use UniSLME in your research, please cite it using the metadata below."
-title: "UniSLME: A Unified Post-Processing Tool for Photovoltaic Efficiency from First-Principles Calculations"
+message: "If you use unislme in your research, please cite it using the metadata below."
+title: "unislme: WIEN2k-native Spectroscopic Limited Maximum Efficiency (SLME) and Extended Detailed-Balance Photovoltaic Analysis"
+version: 0.2.0
+date-released: 2026-12-24
+license: MIT
+doi: 10.5281/zenodo.24587150
+url: "https://github.com/Sabir-Makhlouf/unislme"
+repository-code: "https://github.com/Sabir-Makhlouf/unislme"
 authors:
-  - family-names: "Makhlouf"
-    given-names: "Sabir"
-    email: "sabir.makhlouf@gmail.com"
-version: "0.1.0"
-date-released: "2026-11-24"
-license: "MIT"
+  - family-names: Makhlouf
+    given-names: Sabir
+    email: sabir.makhlouf@gmail.com
+    affiliation: "LMSSEF Laboratory, Department of Material Sciences, University of Larbi Ben M'hidi, Oum El Bouaghi, 04000, Algeria"
 keywords:
-  - photovoltaics
-  - SLME
-  - DFT
   - WIEN2k
-  - VASP
-  - Quantum ESPRESSO
-  - solar cell efficiency
+  - SLME
+  - photovoltaics
+  - detailed balance
+  - Shockley-Queisser
+  - Kramers-Kronig
+  - DFT
+  - solar cells

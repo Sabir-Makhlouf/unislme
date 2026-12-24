@@ -1,0 +1,1657 @@
+{
+  "package": "unislme",
+  "version": "0.2.0",
+  "doi": "10.5281/zenodo.24587150",
+  "author": "Dr. Sabir Makhlouf (sabir.makhlouf@gmail.com), LMSSEF, Univ. Larbi Ben M'hidi, Oum El Bouaghi",
+  "generated_utc": "2026-12-24T21:12:10.388945+00:00",
+  "runtime_s": 8.38,
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "spectra": {
+    "am15g": {
+      "label": "ASTM G173-03 AM1.5G (global tilt)",
+      "integrated_W_m2": 1000.3706555734423,
+      "sha256": "a558c2b44c6dfeec78205c2762a16b733cdf9ef7e52c9088abd1fbb0fe2ce624"
+    },
+    "am0": {
+      "label": "ASTM E490-00a AM0",
+      "integrated_W_m2": 1366.090796839,
+      "sha256": "6135621b2832b2a4b4006a6520668d58b3238892bb6107584fef4c7a9f9ea51a"
+    }
+  },
+  "parameters": {
+    "T_K": 300.0,
+    "thickness_table_um": [
+      0.5,
+      1.0,
+      5.0,
+      50.0
+    ],
+    "energy_grid_eV": "0.005-10 eV, 0.5 meV",
+    "fr_default": "Yu-Zunger exp(-(Eg_da-Eg)/kT)",
+    "subgap_cutoff_default": true,
+    "scissor_delta_eV": 1.2061,
+    "sq_eg_range": [
+      0.7,
+      2.5
+    ],
+    "sweep": {
+      "L_um": [
+        0.049999999999999996,
+        0.06354075984579668,
+        0.08074856323562414,
+        0.10261650128895841,
+        0.13040660929235184,
+        0.1657227008669993,
+        0.2106029267357361,
+        0.2676373998107464,
+        0.3401176749425621,
+        0.4322267100567216,
+        0.5492802716530588,
+        0.6980337165828192,
+        0.8870718549931567,
+        1.1273043940817111,
+        1.4325955555491465,
+        1.8205642030260796,
+        2.3136006561666878,
+        2.940158873451303,
+        3.736398577729146,
+        4.748272094313278,
+        6.034176336545162,
+        7.668322989352109,
+        9.745021389728473,
+        12.384121276337778,
+        15.737929518420001,
+        20.000000000000004
+      ],
+      "T_K": [
+        250.0,
+        260.0,
+        270.0,
+        280.0,
+        290.0,
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0
+      ]
+    }
+  },
+  "materials_meta": {
+    "GaAs_PBE": {
+      "folder": "GaAs_PBE",
+      "name": "GaAs (PBE)",
+      "formula": "GaAs",
+      "functional": "PBE",
+      "crystal": "Cubic F-43m",
+      "space_group_number": 216,
+      "gap_type": "Direct",
+      "eg": 0.5043,
+      "eg_da": 0.5043,
+      "rkmax": 7.0,
+      "ecut_ry": -6.0,
+      "kmesh_optics": "10x10x10",
+      "emax_in1_ry": 1.5,
+      "gamma_ev": 0.1,
+      "soc": false,
+      "metallic": false
+    },
+    "GaAs_mBJ": {
+      "folder": "GaAs_mBJ",
+      "name": "GaAs (TB-mBJ)",
+      "formula": "GaAs",
+      "functional": "TB-mBJ",
+      "crystal": "Cubic F-43m",
+      "space_group_number": 216,
+      "gap_type": "Direct",
+      "eg": 1.7104,
+      "eg_da": 1.7104,
+      "rkmax": 7.0,
+      "ecut_ry": -6.0,
+      "kmesh_optics": "10x10x10",
+      "emax_in1_ry": 1.5,
+      "gamma_ev": 0.1,
+      "soc": false,
+      "metallic": false
+    },
+    "Si_mBJ": {
+      "folder": "Si_mBJ",
+      "name": "Si (TB-mBJ)",
+      "formula": "Si",
+      "functional": "TB-mBJ",
+      "crystal": "Cubic Fd-3m",
+      "space_group_number": 227,
+      "gap_type": "Indirect",
+      "eg": 1.2048,
+      "eg_da": 3.1645,
+      "rkmax": 7.0,
+      "ecut_ry": -6.0,
+      "kmesh_optics": "10x10x10",
+      "emax_in1_ry": 1.5,
+      "gamma_ev": 0.1,
+      "soc": false,
+      "metallic": false
+    },
+    "CdTe_mBJ": {
+      "folder": "CdTe_mBJ",
+      "name": "CdTe (TB-mBJ)",
+      "formula": "CdTe",
+      "functional": "TB-mBJ",
+      "crystal": "Cubic F-43m",
+      "space_group_number": 216,
+      "gap_type": "Direct",
+      "eg": 2.0528,
+      "eg_da": 2.0528,
+      "rkmax": 7.0,
+      "ecut_ry": -6.0,
+      "kmesh_optics": "10x10x10",
+      "emax_in1_ry": 1.5,
+      "gamma_ev": 0.1,
+      "soc": false,
+      "metallic": false
+    },
+    "GaP_mBJ": {
+      "folder": "GaP_mBJ",
+      "name": "GaP (TB-mBJ)",
+      "formula": "GaP",
+      "functional": "TB-mBJ",
+      "crystal": "Cubic F-43m",
+      "space_group_number": 216,
+      "gap_type": "Indirect",
+      "eg": 2.2942,
+      "eg_da": 3.0501,
+      "rkmax": 7.0,
+      "ecut_ry": -6.0,
+      "kmesh_optics": "10x10x10",
+      "emax_in1_ry": 1.5,
+      "gamma_ev": 0.1,
+      "soc": false,
+      "metallic": false
+    },
+    "CuInSe2_mBJ": {
+      "folder": "CuInSe2_mBJ",
+      "name": "CuInSe2 (TB-mBJ)",
+      "formula": "CuInSe2",
+      "functional": "TB-mBJ",
+      "crystal": "Tetragonal I-42d",
+      "space_group_number": 122,
+      "gap_type": "Indirect",
+      "eg": 0.8568,
+      "eg_da": 0.8606,
+      "rkmax": 7.0,
+      "ecut_ry": -6.0,
+      "kmesh_optics": "7x7x7",
+      "emax_in1_ry": 1.5,
+      "gamma_ev": 0.1,
+      "soc": false,
+      "metallic": false
+    },
+    "Metallic_Drude": {
+      "folder": "Metallic_Drude",
+      "name": "Al (Drude metal)",
+      "formula": "Al",
+      "functional": "PBE",
+      "crystal": "Cubic Fm-3m",
+      "space_group_number": 225,
+      "gap_type": "Metallic",
+      "eg": 0.0,
+      "eg_da": 0.0,
+      "wp_ev": 11.7504,
+      "rkmax": 7.0,
+      "ecut_ry": -6.0,
+      "kmesh_optics": "12x12x12",
+      "emax_in1_ry": 1.5,
+      "gamma_ev": 0.1,
+      "soc": false,
+      "metallic": true
+    }
+  },
+  "inputs": {
+    "GaAs_mBJ": {
+      "epsilon": {
+        "path": "wien2k_inputs\\GaAs_mBJ\\run.epsilon",
+        "sha256": "5438dc0e1b19e6beebc7024330d928035c7289ed745ba3d18426b7c6eeab96d4"
+      },
+      "scf": {
+        "path": "wien2k_inputs\\GaAs_mBJ\\run.scf",
+        "sha256": "85e620774f613e83071178cb432791bf50985be0498b31ea42bcaa8b13711ab9"
+      },
+      "energy": {
+        "path": "wien2k_inputs\\GaAs_mBJ\\run.energy",
+        "sha256": "b6940db4319a649065822fb5dded7159838904f8b623847bd5167b1b5210a3ec"
+      },
+      "struct": {
+        "path": "wien2k_inputs\\GaAs_mBJ\\run.struct",
+        "sha256": "f651a3c2b4177b32549cd131328dd72d2227b70211271e73b6959dd63eed031b"
+      },
+      "inop": {
+        "path": "wien2k_inputs\\GaAs_mBJ\\run.inop",
+        "sha256": "f00787855117d2cbf8afa51bb08aa57a0323a282a59c27e33cb7777696a2985a"
+      },
+      "inkram": {
+        "path": "wien2k_inputs\\GaAs_mBJ\\run.inkram",
+        "sha256": "63b4e47b45254acdedcfec8673a5afb1565aebd228c6ecbce084a3b7e6f5e117"
+      }
+    },
+    "Si_mBJ": {
+      "epsilon": {
+        "path": "wien2k_inputs\\Si_mBJ\\run.epsilon",
+        "sha256": "d5b4ad7cb0fbcd2458c8c88d32f6a14dfec360f5246c53a86ad729c2bdda8bf0"
+      },
+      "scf": {
+        "path": "wien2k_inputs\\Si_mBJ\\run.scf",
+        "sha256": "c8efa832472f1058243130f5ff5a200b7fdbcf3935f62c362564b4d89384fa74"
+      },
+      "energy": {
+        "path": "wien2k_inputs\\Si_mBJ\\run.energy",
+        "sha256": "0f5811ff1797bddcf7e70062b9a6f3e5b71399a15e0f0c1c2c9ad510db36f97d"
+      },
+      "struct": {
+        "path": "wien2k_inputs\\Si_mBJ\\run.struct",
+        "sha256": "b4c6356e5d8751f723c522cf192cf554a46cdf8ec4a21c80dcba438781198806"
+      },
+      "inop": {
+        "path": "wien2k_inputs\\Si_mBJ\\run.inop",
+        "sha256": "f00787855117d2cbf8afa51bb08aa57a0323a282a59c27e33cb7777696a2985a"
+      },
+      "inkram": {
+        "path": "wien2k_inputs\\Si_mBJ\\run.inkram",
+        "sha256": "63b4e47b45254acdedcfec8673a5afb1565aebd228c6ecbce084a3b7e6f5e117"
+      }
+    },
+    "CdTe_mBJ": {
+      "epsilon": {
+        "path": "wien2k_inputs\\CdTe_mBJ\\run.epsilon",
+        "sha256": "01d63ebe2db217d820d5e51c13bfe92e6afea76a09557da3d50cf004f7fb115a"
+      },
+      "scf": {
+        "path": "wien2k_inputs\\CdTe_mBJ\\run.scf",
+        "sha256": "94f4e410af59c0cc66ac9f01204259f19f3dfa1f4431eda4a9cf30b4938108dd"
+      },
+      "energy": {
+        "path": "wien2k_inputs\\CdTe_mBJ\\run.energy",
+        "sha256": "a2814b39bf52b462d0bc60591c1708227b30482ccbaa99530bda5ab53149aaa7"
+      },
+      "struct": {
+        "path": "wien2k_inputs\\CdTe_mBJ\\run.struct",
+        "sha256": "82d7462841937c146db7cb83e47f490e02ff56a7b05fe2808487b7414a75dca8"
+      },
+      "inop": {
+        "path": "wien2k_inputs\\CdTe_mBJ\\run.inop",
+        "sha256": "f00787855117d2cbf8afa51bb08aa57a0323a282a59c27e33cb7777696a2985a"
+      },
+      "inkram": {
+        "path": "wien2k_inputs\\CdTe_mBJ\\run.inkram",
+        "sha256": "63b4e47b45254acdedcfec8673a5afb1565aebd228c6ecbce084a3b7e6f5e117"
+      }
+    },
+    "GaP_mBJ": {
+      "epsilon": {
+        "path": "wien2k_inputs\\GaP_mBJ\\run.epsilon",
+        "sha256": "36227deea5fa97a424e4459b45a085724f75997b4ae3511c952fddec7d6c8b5a"
+      },
+      "scf": {
+        "path": "wien2k_inputs\\GaP_mBJ\\run.scf",
+        "sha256": "259c030bb9e5684bbf7b1685d488fcf51c336f31786c990290b81ba6ed4b3ab4"
+      },
+      "energy": {
+        "path": "wien2k_inputs\\GaP_mBJ\\run.energy",
+        "sha256": "c924b8e63e5d146a16ea9fa6ef1050016e62ddb0d6c0c7d54766149bedbd356a"
+      },
+      "struct": {
+        "path": "wien2k_inputs\\GaP_mBJ\\run.struct",
+        "sha256": "923c1ec747ed3d3a8a349d7153b467904511f0e164dfcfdfa244db58a39ae403"
+      },
+      "inop": {
+        "path": "wien2k_inputs\\GaP_mBJ\\run.inop",
+        "sha256": "f00787855117d2cbf8afa51bb08aa57a0323a282a59c27e33cb7777696a2985a"
+      },
+      "inkram": {
+        "path": "wien2k_inputs\\GaP_mBJ\\run.inkram",
+        "sha256": "63b4e47b45254acdedcfec8673a5afb1565aebd228c6ecbce084a3b7e6f5e117"
+      }
+    },
+    "CuInSe2_mBJ": {
+      "epsilon": {
+        "path": "wien2k_inputs\\CuInSe2_mBJ\\run.epsilon",
+        "sha256": "5cafa8554cfdfbb07dffd254f440f5baba2cddfcb45d8fe81d366e0549b67596"
+      },
+      "scf": {
+        "path": "wien2k_inputs\\CuInSe2_mBJ\\run.scf",
+        "sha256": "984950b8655d44a84955d05e24fcc81ba939d946de705731bfc230a988d95f05"
+      },
+      "energy": {
+        "path": "wien2k_inputs\\CuInSe2_mBJ\\run.energy",
+        "sha256": "b2dda400931137babd2c61515ed53885f176239f2ccc33729b0a29f6617b180a"
+      },
+      "struct": {
+        "path": "wien2k_inputs\\CuInSe2_mBJ\\run.struct",
+        "sha256": "da8cac8b15fc1c368cd9374034de86da383346fa72f58236db135572461d5ced"
+      },
+      "inop": {
+        "path": "wien2k_inputs\\CuInSe2_mBJ\\run.inop",
+        "sha256": "d36f1c05cbffc8211e2a1812dc7f733912e5ab12f43222674c4aeb1c92123d5b"
+      },
+      "inkram": {
+        "path": "wien2k_inputs\\CuInSe2_mBJ\\run.inkram",
+        "sha256": "63b4e47b45254acdedcfec8673a5afb1565aebd228c6ecbce084a3b7e6f5e117"
+      }
+    },
+    "GaAs_PBE": {
+      "epsilon": {
+        "path": "wien2k_inputs\\GaAs_PBE\\run.epsilon",
+        "sha256": "11f837115f1b92209bc3d5160b7d6c178f31477b1e171df73ba4712603e9367e"
+      },
+      "scf": {
+        "path": "wien2k_inputs\\GaAs_PBE\\run.scf",
+        "sha256": "8fb382fbfc5d2e6714f808abd964c523dd1522353cd5a09fdbcf800014fcaecf"
+      },
+      "energy": {
+        "path": "wien2k_inputs\\GaAs_PBE\\run.energy",
+        "sha256": "f1ad6b2ce4a9384628f8d665977e96117b188821d6f4013f9059ee9bb1714239"
+      },
+      "struct": {
+        "path": "wien2k_inputs\\GaAs_PBE\\run.struct",
+        "sha256": "f651a3c2b4177b32549cd131328dd72d2227b70211271e73b6959dd63eed031b"
+      },
+      "inop": {
+        "path": "wien2k_inputs\\GaAs_PBE\\run.inop",
+        "sha256": "f00787855117d2cbf8afa51bb08aa57a0323a282a59c27e33cb7777696a2985a"
+      },
+      "inkram": {
+        "path": "wien2k_inputs\\GaAs_PBE\\run.inkram",
+        "sha256": "63b4e47b45254acdedcfec8673a5afb1565aebd228c6ecbce084a3b7e6f5e117"
+      }
+    },
+    "Metallic_Drude": {
+      "epsilon": {
+        "path": "wien2k_inputs\\Metallic_Drude\\Al_Drude.epsilon",
+        "sha256": "0ae1b750e5e080cc886e23f58597ed56b2aa00fe8cabf215b63a2664e44d3ed5"
+      },
+      "scf": {
+        "path": "wien2k_inputs\\Metallic_Drude\\Al_Drude.scf",
+        "sha256": "89af7abe52c0c7599127169d203763c8da9768a170f759eccbcf48801b881b53"
+      },
+      "energy": {
+        "path": "wien2k_inputs\\Metallic_Drude\\Al_Drude.energy",
+        "sha256": "4c0784b92a7d28e035ac566a62c42e1efd26cbfa4a0d097169b3a31981805b0e"
+      },
+      "struct": {
+        "path": "wien2k_inputs\\Metallic_Drude\\Al_Drude.struct",
+        "sha256": "8aaf997b7709a336ee030137a9610812c91c6ec0cca5bb75171659bdaed5e673"
+      },
+      "inop": {
+        "path": "wien2k_inputs\\Metallic_Drude\\Al_Drude.inop",
+        "sha256": "f00787855117d2cbf8afa51bb08aa57a0323a282a59c27e33cb7777696a2985a"
+      },
+      "inkram": {
+        "path": "wien2k_inputs\\Metallic_Drude\\Al_Drude.inkram",
+        "sha256": "39d6eea1840a909d5f86a79d17c7708b4fc7ab694c26e1d7f29ebcbcd035521a"
+      }
+    }
+  },
+  "validation_reports": {
+    "GaAs_mBJ": {
+      "source": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_mBJ\\run.epsilon",
+      "n_points_raw": 999,
+      "n_points_final": 999,
+      "n_nonfinite_dropped": 0,
+      "n_duplicates_dropped": 0,
+      "was_unsorted": false,
+      "n_negative_eps2_clipped": 0,
+      "min_negative_eps2": 0.0,
+      "energy_min_ev": 0.01361,
+      "energy_max_ev": 27.17058,
+      "de_mean_ev": 0.027211392785571144,
+      "de_min_ev": 0.027209999999996626,
+      "de_max_ev": 0.027220000000003353,
+      "uniform_grid": true,
+      "energy_unit": "eV",
+      "unit_ok": true,
+      "header_intraband": false,
+      "header_wp_ev": null,
+      "header_gamma_ev": 0.1,
+      "eps1_lowE": 9.07867,
+      "eps2_lowE": 0.0889271,
+      "eps2_ref": 0.1145578125689085,
+      "eps2_divergence_ratio": 0.7762639492309511,
+      "is_metallic_or_drude": false,
+      "metallic_reasons": [],
+      "messages": [],
+      "modified": false
+    },
+    "Si_mBJ": {
+      "source": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Si_mBJ\\run.epsilon",
+      "n_points_raw": 999,
+      "n_points_final": 999,
+      "n_nonfinite_dropped": 0,
+      "n_duplicates_dropped": 0,
+      "was_unsorted": false,
+      "n_negative_eps2_clipped": 0,
+      "min_negative_eps2": 0.0,
+      "energy_min_ev": 0.01361,
+      "energy_max_ev": 27.17058,
+      "de_mean_ev": 0.027211392785571144,
+      "de_min_ev": 0.027209999999996626,
+      "de_max_ev": 0.027220000000003353,
+      "uniform_grid": true,
+      "energy_unit": "eV",
+      "unit_ok": true,
+      "header_intraband": false,
+      "header_wp_ev": null,
+      "header_gamma_ev": 0.1,
+      "eps1_lowE": 9.84514,
+      "eps2_lowE": 0.0960836,
+      "eps2_ref": 0.12149033186328557,
+      "eps2_divergence_ratio": 0.7908744549988056,
+      "is_metallic_or_drude": false,
+      "metallic_reasons": [],
+      "messages": [],
+      "modified": false
+    },
+    "CdTe_mBJ": {
+      "source": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CdTe_mBJ\\run.epsilon",
+      "n_points_raw": 999,
+      "n_points_final": 999,
+      "n_nonfinite_dropped": 0,
+      "n_duplicates_dropped": 0,
+      "was_unsorted": false,
+      "n_negative_eps2_clipped": 0,
+      "min_negative_eps2": 0.0,
+      "energy_min_ev": 0.01361,
+      "energy_max_ev": 27.17058,
+      "de_mean_ev": 0.027211392785571144,
+      "de_min_ev": 0.027209999999996626,
+      "de_max_ev": 0.027220000000003353,
+      "uniform_grid": true,
+      "energy_unit": "eV",
+      "unit_ok": true,
+      "header_intraband": false,
+      "header_wp_ev": null,
+      "header_gamma_ev": 0.1,
+      "eps1_lowE": 5.958479999999999,
+      "eps2_lowE": 0.048626,
+      "eps2_ref": 0.0610326953693495,
+      "eps2_divergence_ratio": 0.7967205070287603,
+      "is_metallic_or_drude": false,
+      "metallic_reasons": [],
+      "messages": [],
+      "modified": false
+    },
+    "GaP_mBJ": {
+      "source": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaP_mBJ\\run.epsilon",
+      "n_points_raw": 999,
+      "n_points_final": 999,
+      "n_nonfinite_dropped": 0,
+      "n_duplicates_dropped": 0,
+      "was_unsorted": false,
+      "n_negative_eps2_clipped": 0,
+      "min_negative_eps2": 0.0,
+      "energy_min_ev": 0.01361,
+      "energy_max_ev": 27.17058,
+      "de_mean_ev": 0.027211392785571144,
+      "de_min_ev": 0.027209999999996626,
+      "de_max_ev": 0.027220000000003353,
+      "uniform_grid": true,
+      "energy_unit": "eV",
+      "unit_ok": true,
+      "header_intraband": false,
+      "header_wp_ev": null,
+      "header_gamma_ev": 0.1,
+      "eps1_lowE": 7.78015,
+      "eps2_lowE": 0.0633927,
+      "eps2_ref": 0.07759696552737963,
+      "eps2_divergence_ratio": 0.8169481830785285,
+      "is_metallic_or_drude": false,
+      "metallic_reasons": [],
+      "messages": [],
+      "modified": false
+    },
+    "CuInSe2_mBJ": {
+      "source": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CuInSe2_mBJ\\run.epsilon",
+      "n_points_raw": 999,
+      "n_points_final": 999,
+      "n_nonfinite_dropped": 0,
+      "n_duplicates_dropped": 0,
+      "was_unsorted": false,
+      "n_negative_eps2_clipped": 0,
+      "min_negative_eps2": 0.0,
+      "energy_min_ev": 0.01361,
+      "energy_max_ev": 27.17058,
+      "de_mean_ev": 0.027211392785571144,
+      "de_min_ev": 0.027209999999996626,
+      "de_max_ev": 0.027220000000003353,
+      "uniform_grid": true,
+      "energy_unit": "eV",
+      "unit_ok": true,
+      "header_intraband": false,
+      "header_wp_ev": null,
+      "header_gamma_ev": 0.1,
+      "eps1_lowE": 7.646486666666667,
+      "eps2_lowE": 0.09305229999999999,
+      "eps2_ref": 0.1575479072644861,
+      "eps2_divergence_ratio": 0.5906286006312159,
+      "is_metallic_or_drude": false,
+      "metallic_reasons": [],
+      "messages": [],
+      "modified": false
+    },
+    "GaAs_PBE": {
+      "source": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_PBE\\run.epsilon",
+      "n_points_raw": 999,
+      "n_points_final": 999,
+      "n_nonfinite_dropped": 0,
+      "n_duplicates_dropped": 0,
+      "was_unsorted": false,
+      "n_negative_eps2_clipped": 0,
+      "min_negative_eps2": 0.0,
+      "energy_min_ev": 0.01361,
+      "energy_max_ev": 27.17058,
+      "de_mean_ev": 0.027211392785571144,
+      "de_min_ev": 0.027209999999996626,
+      "de_max_ev": 0.027220000000003353,
+      "uniform_grid": true,
+      "energy_unit": "eV",
+      "unit_ok": true,
+      "header_intraband": false,
+      "header_wp_ev": null,
+      "header_gamma_ev": 0.1,
+      "eps1_lowE": 12.769,
+      "eps2_lowE": 0.18776099999999998,
+      "eps2_ref": 0.371910598676957,
+      "eps2_divergence_ratio": 0.504855200868018,
+      "is_metallic_or_drude": false,
+      "metallic_reasons": [],
+      "messages": [],
+      "modified": false
+    },
+    "Metallic_Drude": {
+      "source": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Metallic_Drude\\Al_Drude.epsilon",
+      "n_points_raw": 499,
+      "n_points_final": 499,
+      "n_nonfinite_dropped": 0,
+      "n_duplicates_dropped": 0,
+      "was_unsorted": false,
+      "n_negative_eps2_clipped": 0,
+      "min_negative_eps2": 0.0,
+      "energy_min_ev": 0.01361,
+      "energy_max_ev": 13.56488,
+      "de_mean_ev": 0.027211385542168676,
+      "de_min_ev": 0.027209999999998402,
+      "de_max_ev": 0.027220000000001576,
+      "uniform_grid": true,
+      "energy_unit": "eV",
+      "unit_ok": true,
+      "header_intraband": true,
+      "header_wp_ev": 11.75,
+      "header_gamma_ev": 0.1,
+      "eps1_lowE": -13522.9,
+      "eps2_lowE": 99605.89999999998,
+      "eps2_ref": 131.57637780227859,
+      "eps2_divergence_ratio": 757.0196236111543,
+      "is_metallic_or_drude": true,
+      "metallic_reasons": [
+        "header: intraband (Drude) terms added, w_p=11.75",
+        "eps1(E_min)=-1.35e+04 < 0",
+        "eps2 diverges at low E (eps2(E_min)=9.96e+04, ratio=757)"
+      ],
+      "messages": [
+        "metallic/Drude response detected: header: intraband (Drude) terms added, w_p=11.75; eps1(E_min)=-1.35e+04 < 0; eps2 diverges at low E (eps2(E_min)=9.96e+04, ratio=757)"
+      ],
+      "modified": false
+    }
+  },
+  "wien2k_metadata": {
+    "GaAs_mBJ": {
+      "scf": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_mBJ\\run.scf",
+        "gap_ev": 1.71,
+        "is_metal_flag": false,
+        "rkm": 6.96,
+        "fermi_ry": 0.3785950549,
+        "total_energy_ry": -8398.59093745,
+        "n_kpoints_scf": 47,
+        "n_iterations": 38,
+        "potential": "EX_LDA EC_LDA VX_MBJ VC_LDA (with xc1 =   0.80000000)",
+        "functional_detected": "TB-mBJ",
+        "gmax": 12.0,
+        "soc_detected": false
+      },
+      "energy": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_mBJ\\run.energy",
+        "n_kpoints": 47,
+        "n_bands_min": 25,
+        "n_bands_max": 28
+      },
+      "struct": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_mBJ\\run.struct",
+        "title": "blebleble",
+        "lattice": "F",
+        "n_nonequiv_atoms": 2,
+        "space_group_number": 216,
+        "space_group": "F-43m",
+        "lattice_abc_bohr": [
+          10.683189,
+          10.683189,
+          10.683189
+        ],
+        "angles_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "inop": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_mBJ\\run.inop",
+        "emin_ry": -5.0,
+        "emax_ry": 3.0,
+        "n_choices": 1,
+        "choices": [
+          "Re xx"
+        ]
+      },
+      "inkram": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_mBJ\\run.inkram",
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband": false,
+        "wp_ev": 12.6,
+        "drude_gamma_ev": 0.2
+      },
+      "epsilon_header": {
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband_added": false,
+        "wp_ev": null,
+        "drude_gamma_ev": null,
+        "columns": [
+          "Re_eps_xx",
+          "Im_eps_xx"
+        ],
+        "energy_unit": "eV",
+        "n_columns": 3
+      },
+      "components_in_file": [
+        "xx"
+      ],
+      "cross_checks": [
+        {
+          "check": "broadening gamma [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.1,
+          "input_file": 0.1,
+          "consistent": true
+        },
+        {
+          "check": "energy shift [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.0,
+          "input_file": 0.0,
+          "consistent": true
+        },
+        {
+          "check": "intraband flag (epsilon vs inkram)",
+          "epsilon_header": false,
+          "input_file": false,
+          "consistent": true
+        },
+        {
+          "check": "tensor components (epsilon vs inop)",
+          "epsilon_header": 1,
+          "input_file": 1,
+          "consistent": true
+        }
+      ]
+    },
+    "Si_mBJ": {
+      "scf": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Si_mBJ\\run.scf",
+        "gap_ev": 1.205,
+        "is_metal_flag": false,
+        "rkm": 6.93,
+        "fermi_ry": 0.3579507346,
+        "total_energy_ry": -1156.06921901,
+        "n_kpoints_scf": 47,
+        "n_iterations": 37,
+        "potential": "EX_LDA EC_LDA VX_MBJ VC_LDA (with xc1 =   0.80000000)",
+        "functional_detected": "TB-mBJ",
+        "gmax": 12.0,
+        "soc_detected": false
+      },
+      "energy": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Si_mBJ\\run.energy",
+        "n_kpoints": 47,
+        "n_bands_min": 15,
+        "n_bands_max": 18
+      },
+      "struct": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Si_mBJ\\run.struct",
+        "title": "blebleble",
+        "lattice": "F",
+        "n_nonequiv_atoms": 1,
+        "space_group_number": 227,
+        "space_group": "Fd-3m",
+        "lattice_abc_bohr": [
+          10.263103,
+          10.263103,
+          10.263103
+        ],
+        "angles_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "inop": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Si_mBJ\\run.inop",
+        "emin_ry": -5.0,
+        "emax_ry": 3.0,
+        "n_choices": 1,
+        "choices": [
+          "Re xx"
+        ]
+      },
+      "inkram": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Si_mBJ\\run.inkram",
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband": false,
+        "wp_ev": 12.6,
+        "drude_gamma_ev": 0.2
+      },
+      "epsilon_header": {
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband_added": false,
+        "wp_ev": null,
+        "drude_gamma_ev": null,
+        "columns": [
+          "Re_eps_xx",
+          "Im_eps_xx"
+        ],
+        "energy_unit": "eV",
+        "n_columns": 3
+      },
+      "components_in_file": [
+        "xx"
+      ],
+      "cross_checks": [
+        {
+          "check": "broadening gamma [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.1,
+          "input_file": 0.1,
+          "consistent": true
+        },
+        {
+          "check": "energy shift [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.0,
+          "input_file": 0.0,
+          "consistent": true
+        },
+        {
+          "check": "intraband flag (epsilon vs inkram)",
+          "epsilon_header": false,
+          "input_file": false,
+          "consistent": true
+        },
+        {
+          "check": "tensor components (epsilon vs inop)",
+          "epsilon_header": 1,
+          "input_file": 1,
+          "consistent": true
+        }
+      ]
+    },
+    "CdTe_mBJ": {
+      "scf": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CdTe_mBJ\\run.scf",
+        "gap_ev": 2.053,
+        "is_metal_flag": false,
+        "rkm": 6.81,
+        "fermi_ry": 0.3174890229,
+        "total_energy_ry": -24764.09519483,
+        "n_kpoints_scf": 47,
+        "n_iterations": 44,
+        "potential": "EX_LDA EC_LDA VX_MBJ VC_LDA (with xc1 =   0.80000000)",
+        "functional_detected": "TB-mBJ",
+        "gmax": 12.0,
+        "soc_detected": false
+      },
+      "energy": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CdTe_mBJ\\run.energy",
+        "n_kpoints": 47,
+        "n_bands_min": 35,
+        "n_bands_max": 39
+      },
+      "struct": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CdTe_mBJ\\run.struct",
+        "title": "blebleble",
+        "lattice": "F",
+        "n_nonequiv_atoms": 2,
+        "space_group_number": 216,
+        "space_group": "F-43m",
+        "lattice_abc_bohr": [
+          12.249205,
+          12.249205,
+          12.249205
+        ],
+        "angles_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "inop": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CdTe_mBJ\\run.inop",
+        "emin_ry": -5.0,
+        "emax_ry": 3.0,
+        "n_choices": 1,
+        "choices": [
+          "Re xx"
+        ]
+      },
+      "inkram": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CdTe_mBJ\\run.inkram",
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband": false,
+        "wp_ev": 12.6,
+        "drude_gamma_ev": 0.2
+      },
+      "epsilon_header": {
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband_added": false,
+        "wp_ev": null,
+        "drude_gamma_ev": null,
+        "columns": [
+          "Re_eps_xx",
+          "Im_eps_xx"
+        ],
+        "energy_unit": "eV",
+        "n_columns": 3
+      },
+      "components_in_file": [
+        "xx"
+      ],
+      "cross_checks": [
+        {
+          "check": "broadening gamma [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.1,
+          "input_file": 0.1,
+          "consistent": true
+        },
+        {
+          "check": "energy shift [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.0,
+          "input_file": 0.0,
+          "consistent": true
+        },
+        {
+          "check": "intraband flag (epsilon vs inkram)",
+          "epsilon_header": false,
+          "input_file": false,
+          "consistent": true
+        },
+        {
+          "check": "tensor components (epsilon vs inop)",
+          "epsilon_header": 1,
+          "input_file": 1,
+          "consistent": true
+        }
+      ]
+    },
+    "GaP_mBJ": {
+      "scf": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaP_mBJ\\run.scf",
+        "gap_ev": 2.294,
+        "is_metal_flag": false,
+        "rkm": 6.9,
+        "fermi_ry": 0.3635347451,
+        "total_energy_ry": -4564.5378834,
+        "n_kpoints_scf": 47,
+        "n_iterations": 33,
+        "potential": "EX_LDA EC_LDA VX_MBJ VC_LDA (with xc1 =   0.80000000)",
+        "functional_detected": "TB-mBJ",
+        "gmax": 12.0,
+        "soc_detected": false
+      },
+      "energy": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaP_mBJ\\run.energy",
+        "n_kpoints": 47,
+        "n_bands_min": 19,
+        "n_bands_max": 23
+      },
+      "struct": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaP_mBJ\\run.struct",
+        "title": "blebleble",
+        "lattice": "F",
+        "n_nonequiv_atoms": 2,
+        "space_group_number": 216,
+        "space_group": "F-43m",
+        "lattice_abc_bohr": [
+          10.299952,
+          10.299952,
+          10.299952
+        ],
+        "angles_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "inop": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaP_mBJ\\run.inop",
+        "emin_ry": -5.0,
+        "emax_ry": 3.0,
+        "n_choices": 1,
+        "choices": [
+          "Re xx"
+        ]
+      },
+      "inkram": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaP_mBJ\\run.inkram",
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband": false,
+        "wp_ev": 12.6,
+        "drude_gamma_ev": 0.2
+      },
+      "epsilon_header": {
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband_added": false,
+        "wp_ev": null,
+        "drude_gamma_ev": null,
+        "columns": [
+          "Re_eps_xx",
+          "Im_eps_xx"
+        ],
+        "energy_unit": "eV",
+        "n_columns": 3
+      },
+      "components_in_file": [
+        "xx"
+      ],
+      "cross_checks": [
+        {
+          "check": "broadening gamma [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.1,
+          "input_file": 0.1,
+          "consistent": true
+        },
+        {
+          "check": "energy shift [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.0,
+          "input_file": 0.0,
+          "consistent": true
+        },
+        {
+          "check": "intraband flag (epsilon vs inkram)",
+          "epsilon_header": false,
+          "input_file": false,
+          "consistent": true
+        },
+        {
+          "check": "tensor components (epsilon vs inop)",
+          "epsilon_header": 1,
+          "input_file": 1,
+          "consistent": true
+        }
+      ]
+    },
+    "CuInSe2_mBJ": {
+      "scf": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CuInSe2_mBJ\\run.scf",
+        "gap_ev": 0.857,
+        "is_metal_flag": false,
+        "rkm": 7.0,
+        "fermi_ry": 0.4234697057,
+        "total_energy_ry": -49537.85195965,
+        "n_kpoints_scf": 40,
+        "n_iterations": 37,
+        "potential": "EX_LDA EC_LDA VX_MBJ VC_LDA (with xc1 =   0.80000000)",
+        "functional_detected": "TB-mBJ",
+        "gmax": 12.0,
+        "soc_detected": false
+      },
+      "energy": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CuInSe2_mBJ\\run.energy",
+        "n_kpoints": 40,
+        "n_bands_min": 120,
+        "n_bands_max": 128
+      },
+      "struct": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CuInSe2_mBJ\\run.struct",
+        "title": "blebleble",
+        "lattice": "B",
+        "n_nonequiv_atoms": 3,
+        "space_group_number": 122,
+        "space_group": "I-42d",
+        "lattice_abc_bohr": [
+          10.924507,
+          10.924507,
+          21.958618
+        ],
+        "angles_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "inop": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CuInSe2_mBJ\\run.inop",
+        "emin_ry": -5.0,
+        "emax_ry": 3.0,
+        "n_choices": 2,
+        "choices": [
+          "Re xx",
+          "Re zz"
+        ]
+      },
+      "inkram": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\CuInSe2_mBJ\\run.inkram",
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband": false,
+        "wp_ev": 12.6,
+        "drude_gamma_ev": 0.2
+      },
+      "epsilon_header": {
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband_added": false,
+        "wp_ev": null,
+        "drude_gamma_ev": null,
+        "columns": [
+          "Re_eps_xx",
+          "Im_eps_xx",
+          "Re_eps_zz",
+          "Im_eps_zz"
+        ],
+        "energy_unit": "eV",
+        "n_columns": 5
+      },
+      "components_in_file": [
+        "xx",
+        "zz"
+      ],
+      "cross_checks": [
+        {
+          "check": "broadening gamma [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.1,
+          "input_file": 0.1,
+          "consistent": true
+        },
+        {
+          "check": "energy shift [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.0,
+          "input_file": 0.0,
+          "consistent": true
+        },
+        {
+          "check": "intraband flag (epsilon vs inkram)",
+          "epsilon_header": false,
+          "input_file": false,
+          "consistent": true
+        },
+        {
+          "check": "tensor components (epsilon vs inop)",
+          "epsilon_header": 2,
+          "input_file": 2,
+          "consistent": true
+        }
+      ]
+    },
+    "GaAs_PBE": {
+      "scf": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_PBE\\run.scf",
+        "gap_ev": 0.504,
+        "is_metal_flag": false,
+        "rkm": 6.96,
+        "fermi_ry": 0.362688111,
+        "total_energy_ry": -8410.44550427,
+        "n_kpoints_scf": 47,
+        "n_iterations": 9,
+        "potential": "EX_PBE EC_PBE VX_PBE VC_PBE",
+        "functional_detected": "PBE",
+        "gmax": 12.0,
+        "soc_detected": false
+      },
+      "energy": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_PBE\\run.energy",
+        "n_kpoints": 47,
+        "n_bands_min": 25,
+        "n_bands_max": 31
+      },
+      "struct": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_PBE\\run.struct",
+        "title": "blebleble",
+        "lattice": "F",
+        "n_nonequiv_atoms": 2,
+        "space_group_number": 216,
+        "space_group": "F-43m",
+        "lattice_abc_bohr": [
+          10.683189,
+          10.683189,
+          10.683189
+        ],
+        "angles_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "inop": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_PBE\\run.inop",
+        "emin_ry": -5.0,
+        "emax_ry": 3.0,
+        "n_choices": 1,
+        "choices": [
+          "Re xx"
+        ]
+      },
+      "inkram": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\GaAs_PBE\\run.inkram",
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband": false,
+        "wp_ev": 12.6,
+        "drude_gamma_ev": 0.2
+      },
+      "epsilon_header": {
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband_added": false,
+        "wp_ev": null,
+        "drude_gamma_ev": null,
+        "columns": [
+          "Re_eps_xx",
+          "Im_eps_xx"
+        ],
+        "energy_unit": "eV",
+        "n_columns": 3
+      },
+      "components_in_file": [
+        "xx"
+      ],
+      "cross_checks": [
+        {
+          "check": "broadening gamma [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.1,
+          "input_file": 0.1,
+          "consistent": true
+        },
+        {
+          "check": "energy shift [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.0,
+          "input_file": 0.0,
+          "consistent": true
+        },
+        {
+          "check": "intraband flag (epsilon vs inkram)",
+          "epsilon_header": false,
+          "input_file": false,
+          "consistent": true
+        },
+        {
+          "check": "tensor components (epsilon vs inop)",
+          "epsilon_header": 1,
+          "input_file": 1,
+          "consistent": true
+        }
+      ]
+    },
+    "Metallic_Drude": {
+      "scf": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Metallic_Drude\\Al_Drude.scf",
+        "gap_ev": 0.0,
+        "is_metal_flag": true,
+        "rkm": 6.57,
+        "fermi_ry": 0.5356993566,
+        "total_energy_ry": -485.64188808,
+        "n_kpoints_scf": 47,
+        "n_iterations": 6,
+        "potential": "EX_PBE EC_PBE VX_PBE VC_PBE",
+        "functional_detected": "PBE",
+        "gmax": 12.0,
+        "soc_detected": false
+      },
+      "energy": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Metallic_Drude\\Al_Drude.energy",
+        "n_kpoints": 47,
+        "n_bands_min": 9,
+        "n_bands_max": 13
+      },
+      "struct": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Metallic_Drude\\Al_Drude.struct",
+        "title": "blebleble",
+        "lattice": "F",
+        "n_nonequiv_atoms": 1,
+        "space_group_number": 225,
+        "space_group": "Fm-3m",
+        "lattice_abc_bohr": [
+          7.652446,
+          7.652446,
+          7.652446
+        ],
+        "angles_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "inop": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Metallic_Drude\\Al_Drude.inop",
+        "emin_ry": -5.0,
+        "emax_ry": 3.0,
+        "n_choices": 1,
+        "choices": [
+          "Re xx"
+        ]
+      },
+      "inkram": {
+        "path": "G:\\Dr Sabir Makhlouf\\Doctor Sabir Makhlouf\\2026\\article 13 tool slme\\claude\\wien2k_inputs\\Metallic_Drude\\Al_Drude.inkram",
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband": true,
+        "wp_ev": 11.7504,
+        "drude_gamma_ev": 0.1
+      },
+      "epsilon_header": {
+        "gamma_ev": 0.1,
+        "energy_shift_ev": 0.0,
+        "intraband_added": true,
+        "wp_ev": 11.75,
+        "drude_gamma_ev": null,
+        "columns": [
+          "Re_eps_xx",
+          "Im_eps_xx"
+        ],
+        "energy_unit": "eV",
+        "n_columns": 3
+      },
+      "components_in_file": [
+        "xx"
+      ],
+      "cross_checks": [
+        {
+          "check": "broadening gamma [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.1,
+          "input_file": 0.1,
+          "consistent": true
+        },
+        {
+          "check": "energy shift [eV] (epsilon vs inkram)",
+          "epsilon_header": 0.0,
+          "input_file": 0.0,
+          "consistent": true
+        },
+        {
+          "check": "intraband flag (epsilon vs inkram)",
+          "epsilon_header": true,
+          "input_file": true,
+          "consistent": true
+        },
+        {
+          "check": "plasma frequency w_p [eV] (epsilon vs inkram)",
+          "epsilon_header": 11.75,
+          "input_file": 11.7504,
+          "consistent": true
+        },
+        {
+          "check": "tensor components (epsilon vs inop)",
+          "epsilon_header": 1,
+          "input_file": 1,
+          "consistent": true
+        }
+      ]
+    }
+  },
+  "results": {
+    "table3": [
+      {
+        "material": "GaAs (TB-mBJ)",
+        "folder": "GaAs_mBJ",
+        "eg": 1.7104,
+        "eg_da": 1.7104,
+        "slme_0.5": 25.630186241444243,
+        "slme_1": 27.96272735192813,
+        "slme_5": 28.830271149003487,
+        "slme_50": 28.830505980557614,
+        "jsc": 21.455631990718825,
+        "voc": 1.4314752471161525,
+        "ff": 0.9107838431512015,
+        "fr": 1.0,
+        "slme_fr1_1": 27.96272735192813,
+        "slme_fr1_50": 28.830505980557614
+      },
+      {
+        "material": "Si (TB-mBJ)",
+        "folder": "Si_mBJ",
+        "eg": 1.2048,
+        "eg_da": 3.1645,
+        "slme_0.5": 3.813305168893254e-18,
+        "slme_1": 4.029077161492677e-18,
+        "slme_5": 3.483306057887532e-18,
+        "slme_50": 3.418996569010515e-18,
+        "jsc": 30.813799254144612,
+        "voc": 5.232163068442502e-19,
+        "ff": 0.25,
+        "fr": 1.1980886869551989e-33,
+        "slme_fr1_1": 26.15403108370218,
+        "slme_fr1_50": 33.32402192402821
+      },
+      {
+        "material": "CdTe (TB-mBJ)",
+        "folder": "CdTe_mBJ",
+        "eg": 2.0528,
+        "eg_da": 2.0528,
+        "slme_0.5": 19.50394616503727,
+        "slme_1": 21.119527280421437,
+        "slme_5": 21.68464237878666,
+        "slme_50": 21.68475777636955,
+        "jsc": 13.056928209273522,
+        "voc": 1.7512938181301458,
+        "ff": 0.9239428437741959,
+        "fr": 1.0,
+        "slme_fr1_1": 21.119527280421437,
+        "slme_fr1_50": 21.68475777636955
+      },
+      {
+        "material": "GaP (TB-mBJ)",
+        "folder": "GaP_mBJ",
+        "eg": 2.2942,
+        "eg_da": 3.0501,
+        "slme_0.5": 7.567281513556906,
+        "slme_1": 9.174132818329488,
+        "slme_5": 9.896069711379583,
+        "slme_50": 9.896310096372373,
+        "jsc": 8.364454342306862,
+        "voc": 1.2205505288176681,
+        "ff": 0.8989438985877364,
+        "fr": 2.0018839562932452e-13,
+        "slme_fr1_1": 15.384712725841672,
+        "slme_fr1_50": 16.612619432168753
+      },
+      {
+        "material": "CuInSe2 (TB-mBJ)",
+        "folder": "CuInSe2_mBJ",
+        "eg": 0.8568,
+        "eg_da": 0.8606,
+        "slme_0.5": 26.48216245884269,
+        "slme_1": 27.24232223103718,
+        "slme_5": 27.264246437193556,
+        "slme_50": 27.26305762489727,
+        "jsc": 51.50034663273878,
+        "voc": 0.6342726166642452,
+        "ff": 0.834293682904107,
+        "fr": 0.863302124469692,
+        "slme_fr1_1": 27.429254449417236,
+        "slme_fr1_50": 27.452331585318735
+      }
+    ],
+    "table4": [
+      {
+        "workflow": "(i) PBE raw",
+        "material": "GaAs",
+        "eg": 0.5043,
+        "subgap": "on",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 12.769,
+        "slme": 15.172933972452636,
+        "jsc": 62.28931381016167,
+        "voc": 0.33002151911449124,
+        "ff": 0.7383711273767387
+      },
+      {
+        "workflow": "(ii) PBE + rigid scissor",
+        "material": "GaAs",
+        "eg": 1.7104,
+        "subgap": "on",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 12.769,
+        "slme": 28.271088536679578,
+        "jsc": 21.69815198427173,
+        "voc": 1.4311128413834011,
+        "ff": 0.9107660827863648
+      },
+      {
+        "workflow": "(iii) PBE + Delta-KK scissor",
+        "material": "GaAs",
+        "eg": 1.7104,
+        "subgap": "on",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 5.3811131792791755,
+        "slme": 22.31129635282752,
+        "jsc": 16.73400839320472,
+        "voc": 1.4620729354624038,
+        "ff": 0.91225599961157
+      },
+      {
+        "workflow": "(iv) TB-mBJ native",
+        "material": "GaAs",
+        "eg": 1.7104,
+        "subgap": "on",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 9.07867,
+        "slme": 27.96272735192813,
+        "jsc": 21.455631990718825,
+        "voc": 1.4314752471161525,
+        "ff": 0.9107838431512015
+      },
+      {
+        "workflow": "GaAs (TB-mBJ): sub-gap cutoff on",
+        "material": "GaAs",
+        "eg": 1.7104,
+        "subgap": "on",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 9.07867,
+        "slme": 27.96272735192813,
+        "jsc": 21.455631990718825,
+        "voc": 1.4314752471161525,
+        "ff": 0.9107838431512015
+      },
+      {
+        "workflow": "GaAs (TB-mBJ): sub-gap cutoff off",
+        "material": "GaAs",
+        "eg": 1.7104,
+        "subgap": "off",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 9.07867,
+        "slme": 0.5195768841185455,
+        "jsc": 42.32295065486442,
+        "voc": 0.0359491702656671,
+        "ff": 0.34162209836636603
+      },
+      {
+        "workflow": "Si (TB-mBJ): sub-gap cutoff on",
+        "material": "Si",
+        "eg": 1.2048,
+        "subgap": "on",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 9.84514,
+        "slme": 4.029077161492677e-18,
+        "jsc": 30.813799254144612,
+        "voc": 5.232163068442502e-19,
+        "ff": 0.25
+      },
+      {
+        "workflow": "Si (TB-mBJ): sub-gap cutoff off",
+        "material": "Si",
+        "eg": 1.2048,
+        "subgap": "off",
+        "fr_mode": "Yu-Zunger",
+        "eps1_0": 9.84514,
+        "slme": 8.584712014997154e-34,
+        "jsc": 40.113069666363785,
+        "voc": 8.56368665652448e-35,
+        "ff": 0.25
+      },
+      {
+        "workflow": "Si (TB-mBJ): sub-gap cutoff on",
+        "material": "Si",
+        "eg": 1.2048,
+        "subgap": "on",
+        "fr_mode": "fr=1",
+        "eps1_0": 9.84514,
+        "slme": 26.15403108370218,
+        "jsc": 30.813799254144612,
+        "voc": 0.965976927747392,
+        "ff": 0.878997372816192
+      },
+      {
+        "workflow": "Si (TB-mBJ): sub-gap cutoff off",
+        "material": "Si",
+        "eg": 1.2048,
+        "subgap": "off",
+        "fr_mode": "fr=1",
+        "eps1_0": 9.84514,
+        "slme": 0.4634887612512877,
+        "jsc": 40.113069666363785,
+        "voc": 0.03427246934242649,
+        "ff": 0.3372631230164965
+      }
+    ],
+    "table5": [
+      {
+        "case": "Rs=0, Rsh=inf",
+        "rs": 0.0,
+        "rsh": Infinity,
+        "jph": 21.455631990718825,
+        "jsc": 21.455631990718825,
+        "djsc": 0.0,
+        "voc": 1.4314752471161525,
+        "ff": 0.9107838431512015,
+        "eta": 27.96272735192813,
+        "slme": 27.96272735192813
+      },
+      {
+        "case": "Rs=1, Rsh=inf",
+        "rs": 1.0,
+        "rsh": Infinity,
+        "jph": 21.455631990718825,
+        "jsc": 21.455631990718924,
+        "djsc": -9.947598300641403e-14,
+        "voc": 1.4314752471161525,
+        "ff": 0.8963705727995867,
+        "eta": 27.520213629136048,
+        "slme": 27.96272735192813
+      },
+      {
+        "case": "Rs=3, Rsh=inf",
+        "rs": 3.0,
+        "rsh": Infinity,
+        "jph": 21.455631990718825,
+        "jsc": 21.455631990718924,
+        "djsc": -9.947598300641403e-14,
+        "voc": 1.4314752471161525,
+        "ff": 0.8675996473356745,
+        "eta": 26.636893672968945,
+        "slme": 27.96272735192813
+      },
+      {
+        "case": "Rs=5, Rsh=inf",
+        "rs": 5.0,
+        "rsh": Infinity,
+        "jph": 21.455631990718825,
+        "jsc": 21.455631990718924,
+        "djsc": -9.947598300641403e-14,
+        "voc": 1.4314752471161525,
+        "ff": 0.8389110545264966,
+        "eta": 25.75610147966655,
+        "slme": 27.96272735192813
+      },
+      {
+        "case": "Rs=0, Rsh=500",
+        "rs": 0.0,
+        "rsh": 500.0,
+        "jph": 21.455631990718825,
+        "jsc": 21.455631990718825,
+        "djsc": 0.0,
+        "voc": 1.4277830115818047,
+        "ff": 0.7983989008574283,
+        "eta": 24.449079249696457,
+        "slme": 27.96272735192813
+      },
+      {
+        "case": "Rs=0, Rsh=100",
+        "rs": 0.0,
+        "rsh": 100.0,
+        "jph": 21.455631990718825,
+        "jsc": 21.455631990718825,
+        "djsc": 0.0,
+        "voc": 1.4040098185510304,
+        "ff": 0.38204133803372325,
+        "eta": 11.504317791696481,
+        "slme": 27.96272735192813
+      },
+      {
+        "case": "Rs=0, Rsh=50",
+        "rs": 0.0,
+        "rsh": 50.0,
+        "jph": 21.455631990718825,
+        "jsc": 21.455631990718825,
+        "djsc": 0.0,
+        "voc": 1.072780588640459,
+        "ff": 0.25000023557833984,
+        "eta": 5.7521697277454775,
+        "slme": 27.96272735192813
+      },
+      {
+        "case": "Rs=5, Rsh=50",
+        "rs": 5.0,
+        "rsh": 50.0,
+        "jph": 21.455631990718825,
+        "jsc": 19.50511999156257,
+        "djsc": 1.9505119991562552,
+        "voc": 1.072780588640459,
+        "ff": 0.25000023557831336,
+        "eta": 5.229245207040791,
+        "slme": 27.96272735192813
+      }
+    ],
+    "drude_confusion": {
+      "TP": 3,
+      "TN": 8,
+      "FP": 0,
+      "FN": 0
+    }
+  },
+  "outputs": {
+    "table1_sq_verification.csv": "6f24c4fe3f3fb99f1e1d5d5aed80f14be102b3c15d40179a74ffb1b7bb7f90d4",
+    "table1_sq_verification.tex": "31ffdd5baad5337ab7cf33ed9c88fc893db21fd51e6bdd6ef924e9f0a3e48c2e",
+    "table1b_fr_protocol.csv": "008798df125eb6c69639408f8ce18df317557d61ba87e312fd24cb5739766529",
+    "table1b_fr_protocol.tex": "4e70478c449f7930474ea30dfd8377c367873c1edfff7aac659c9d52bb688033",
+    "fig1_sq_and_protocol_verification.png": "706a9cfea1e555c771e6ced2f8bc510639746181b616ab335903d1f4b3d36f1b",
+    "table2_wien2k_dft_settings.csv": "4b22ca421acec9692eb7ff4b3aa546473e383693d5169d58475a195dd0e16bb3",
+    "table2_wien2k_dft_settings.tex": "99a833ecd0f0914c1c1ac18f792aed85ddc4e22242a0275f7c012973692de938",
+    "table3_wien2k_pv_results.csv": "15ced08459ee0fd338e4b9c15c94e63778c1dd4374ae47d35be747f71b595dbf",
+    "table3_wien2k_pv_results.tex": "1b27bb1ba194879dd5b8b42e2951d8ea5dc26c34b163b50aa7672d23cf74587a",
+    "fig2_wien2k_thickness_and_jv.png": "a0989e4cb762b75247cb3289bf1a87f2a983741a9abdbc179501308956893cef",
+    "fig3_wien2k_anisotropy.png": "cf16474651ecb512092f0ee7c1d49f4f9c6b6288bf3cc2fbf9193fbd72d61096",
+    "figS1_wien2k_optical_spectra.png": "3146767772277b703c619bd5450a3755035f0a70bf84d1f91ff9991aa6407a19",
+    "table4_scissor_and_subgap_sensitivity.csv": "5eecd24079a99e31b88052371259de9b1bb5554faaa8881549302248d2bde6aa",
+    "table4_scissor_and_subgap_sensitivity.tex": "b51eee3953bc5c80283221aa9181cb515524ad4569ad8129aa158aadd7ddfeb2",
+    "fig4_scissor_kk_vs_mbj.png": "96835a604e79e04483d52b8401ae91fef012930d05d15ccf3eaf232159a36ffd",
+    "table5_extended_losses.csv": "d77250b0017419a099b698ae7bde55f0573073c62ab4a1f09f6a44c6db854ae4",
+    "table5_extended_losses.tex": "725032f96fb669c101df336986bf87373a6576cb10e2a58749c33e54364f22ac",
+    "table5b_optical_geometry.csv": "1abc6c44741567654ddcf84f1fd44b2a35a4cd4b3b1bf2a6c163767a6546f61d",
+    "table5b_optical_geometry.tex": "cd91e3f29579e093b534e41f94215616a8e0d6ccb0c2d4a27cd7bbd1d719ee08",
+    "fig5_extended_losses.png": "6578616b1bd774dd77e92b56ed528e1240b61904a7b32491fc7f8f09b2814914",
+    "tableS1_gaas_2d_sweep.csv": "a5ebb7bcbb93ae0a481b6d203e340f6e2d179ef3aaab81ab59a64e20de5a546b",
+    "fig6_wien2k_2d_sweep.png": "f695f4924bfc74be00cb0f1a914e56c648f6bfb9723d412bb26933c34a59bfd9",
+    "table6_drude_validation.csv": "d1b38485a1e6434a17e6bb0502cb24c21591f3cd14b833e947385785cd73c5e6",
+    "table6_drude_validation.tex": "5bd999c9600bc5b28101c1f25bec91d4349c78918f3b8eacdc8781cc8cf52ad5"
+  }
+}

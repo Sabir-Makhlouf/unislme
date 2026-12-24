@@ -1,128 +1,147 @@
-"""Validation and sanitization utilities for optical dielectric datasets."""
+"""Transparent, non-silent validation of dielectric data + Drude/metal detector.
 
+Every modification (sorting, NaN/Inf removal, duplicate removal, clipping of
+negative eps_imag) is counted in a :class:`ValidationReport` and announced via
+``warnings.warn`` -- nothing is changed silently.
+
+Metal / Drude detector (calibrated on WIEN2k Al with intraband terms and on
+synthetic weak metals, narrow-gap and heavily-smeared semiconductors):
+
+1. header flag   : ``Intraband contributions added: w_p=...`` in ``*.epsilon``
+2. eps1 < 0      : negative real part at the lowest tabulated energy
+3. eps2 diverges : eps2(E_min) > ``eps2_abs_threshold`` AND
+                   eps2(E_min) / eps2(E_ref) > ``divergence_ratio_threshold``
+                   (Drude eps2 ~ w_p^2 gamma / E^3, interband eps2 -> const/0)
+"""
 from __future__ import annotations
 
 import warnings
-from typing import TYPE_CHECKING
+from dataclasses import asdict, dataclass, field
 
 import numpy as np
 
-if TYPE_CHECKING:
-    from .optics import OpticalData
 
-_RY_HA_MAX_ENERGY_THRESHOLD_EV = 3.5
+@dataclass
+class ValidationReport:
+    source: str = ""
+    n_points_raw: int = 0
+    n_points_final: int = 0
+    n_nonfinite_dropped: int = 0
+    n_duplicates_dropped: int = 0
+    was_unsorted: bool = False
+    n_negative_eps2_clipped: int = 0
+    min_negative_eps2: float = 0.0
+    energy_min_ev: float = float("nan")
+    energy_max_ev: float = float("nan")
+    de_mean_ev: float = float("nan")
+    de_min_ev: float = float("nan")
+    de_max_ev: float = float("nan")
+    uniform_grid: bool = False
+    energy_unit: str | None = None
+    unit_ok: bool = True
+    header_intraband: bool = False
+    header_wp_ev: float | None = None
+    header_gamma_ev: float | None = None
+    eps1_lowE: float = float("nan")
+    eps2_lowE: float = float("nan")
+    eps2_ref: float = float("nan")
+    eps2_divergence_ratio: float = float("nan")
+    is_metallic_or_drude: bool = False
+    metallic_reasons: list = field(default_factory=list)
+    messages: list = field(default_factory=list)
+
+    @property
+    def modified(self) -> bool:
+        return bool(self.n_nonfinite_dropped or self.n_duplicates_dropped or self.was_unsorted
+                    or self.n_negative_eps2_clipped)
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d["modified"] = self.modified
+        return d
+
+    def summary(self) -> str:
+        return (f"N={self.n_points_final}/{self.n_points_raw}; nonfinite={self.n_nonfinite_dropped}; "
+                f"dup={self.n_duplicates_dropped}; unsorted={self.was_unsorted}; "
+                f"neg_eps2_clipped={self.n_negative_eps2_clipped}; "
+                f"E=[{self.energy_min_ev:.4f},{self.energy_max_ev:.3f}] eV; dE={self.de_mean_ev:.5f} eV; "
+                f"metal={self.is_metallic_or_drude}")
 
 
-def _normalize_tensor_array(arr: np.ndarray, n_energy: int, name: str) -> np.ndarray:
-    """Coerce dielectric tensor input into shape ``(N, 3)`` float64 array."""
-    out = np.asarray(arr, dtype=np.float64)
-    if out.ndim == 1:
-        if out.shape[0] != n_energy:
-            raise ValueError(
-                f"{name} length ({out.shape[0]}) does not match energy length ({n_energy})."
-            )
-        out = np.column_stack([out, out, out])
-    elif out.ndim == 2:
-        if out.shape[0] != n_energy:
-            raise ValueError(
-                f"{name} row count ({out.shape[0]}) does not match energy length ({n_energy})."
-            )
-        if out.shape[1] == 1:
-            out = np.repeat(out, 3, axis=1)
-        elif out.shape[1] != 3:
-            raise ValueError(
-                f"{name} must have shape (N, 3) or (N, 1), got {out.shape}."
-            )
-    else:
-        raise ValueError(f"{name} must be 1D or 2D, got shape {out.shape}.")
-    return out
+def validate_optical_data(energy, eps_real, eps_imag, header: dict | None = None, source: str = "",
+                          eps2_abs_threshold: float = 10.0, divergence_ratio_threshold: float = 10.0,
+                          e_ref_ev: float = 0.5, warn: bool = True):
+    """Validate and (transparently) clean dielectric data.
 
-
-def validate_optical_data(data: "OpticalData") -> "OpticalData":
-    """Validate and sanitize an ``OpticalData`` instance before optical calculations.
-
-    Performs the following checks and cleanups:
-    1. Normalizes ``eps_real`` and ``eps_imag`` to ``(N, 3)`` float64 arrays.
-    2. Removes any rows containing ``NaN`` or ``Inf`` values (with a warning).
-    3. Auto-sorts the energy grid in ascending order if unsorted (with a warning).
-    4. Enforces non-negativity ``eps_imag >= 0`` (clipping negatives with a warning).
-    5. Emits a clear warning if the energy range suggests Rydberg or Hartree units
-       instead of electron-volts (eV).
+    ``eps_real`` / ``eps_imag`` may be 1-D (N,) or 2-D (N, ncomp).
+    Returns ``(energy, eps_real, eps_imag, report)``.
     """
-    from .optics import OpticalData
+    E = np.asarray(energy, dtype=float).copy()
+    e1 = np.asarray(eps_real, dtype=float).copy()
+    e2 = np.asarray(eps_imag, dtype=float).copy()
+    one_d = e1.ndim == 1
+    if one_d:
+        e1, e2 = e1[:, None], e2[:, None]
+    rep = ValidationReport(source=str(source), n_points_raw=int(E.size))
+    header = header or {}
+    rep.energy_unit = header.get("energy_unit")
+    rep.header_intraband = bool(header.get("intraband_added", False))
+    rep.header_wp_ev = header.get("wp_ev")
+    rep.header_gamma_ev = header.get("gamma_ev")
 
-    energy = np.asarray(data.energy, dtype=np.float64).reshape(-1)
-    if energy.size < 2:
-        raise ValueError("OpticalData energy grid must contain at least 2 points.")
+    def note(msg):
+        rep.messages.append(msg)
+        if warn:
+            warnings.warn(f"[{source}] {msg}", stacklevel=3)
 
-    eps_real = _normalize_tensor_array(data.eps_real, energy.size, "eps_real")
-    eps_imag = _normalize_tensor_array(data.eps_imag, energy.size, "eps_imag")
+    good = np.isfinite(E) & np.all(np.isfinite(e1), axis=1) & np.all(np.isfinite(e2), axis=1)
+    rep.n_nonfinite_dropped = int((~good).sum())
+    if rep.n_nonfinite_dropped:
+        note(f"dropped {rep.n_nonfinite_dropped} rows containing NaN/Inf")
+    E, e1, e2 = E[good], e1[good], e2[good]
+    if E.size > 1 and np.any(np.diff(E) < 0):
+        rep.was_unsorted = True
+        note("energy grid was unsorted -> rows sorted by energy")
+        o = np.argsort(E, kind="mergesort")
+        E, e1, e2 = E[o], e1[o], e2[o]
+    if E.size > 1:
+        keep = np.concatenate([[True], np.diff(E) > 0])
+        rep.n_duplicates_dropped = int((~keep).sum())
+        if rep.n_duplicates_dropped:
+            note(f"dropped {rep.n_duplicates_dropped} duplicate energies")
+        E, e1, e2 = E[keep], e1[keep], e2[keep]
+    neg = e2 < 0
+    rep.n_negative_eps2_clipped = int(neg.sum())
+    if rep.n_negative_eps2_clipped:
+        rep.min_negative_eps2 = float(e2[neg].min())
+        note(f"clipped {rep.n_negative_eps2_clipped} negative eps_imag values (min {rep.min_negative_eps2:.3e}) to 0")
+        e2 = np.where(neg, 0.0, e2)
+    rep.n_points_final = int(E.size)
+    if E.size < 3:
+        raise ValueError(f"[{source}] fewer than 3 valid points after validation")
+    dE = np.diff(E)
+    rep.energy_min_ev, rep.energy_max_ev = float(E[0]), float(E[-1])
+    rep.de_mean_ev, rep.de_min_ev, rep.de_max_ev = float(dE.mean()), float(dE.min()), float(dE.max())
+    rep.uniform_grid = bool(dE.max() - dE.min() < 0.01 * dE.mean() + 1e-6)
+    unit = (rep.energy_unit or "eV").strip().lower()
+    rep.unit_ok = unit == "ev" and 0.5 < rep.energy_max_ev < 500.0
+    if not rep.unit_ok:
+        note(f"energy unit check failed (unit='{rep.energy_unit}', E_max={rep.energy_max_ev:g}); expected eV")
 
-    finite_mask = (
-        np.isfinite(energy)
-        & np.all(np.isfinite(eps_real), axis=1)
-        & np.all(np.isfinite(eps_imag), axis=1)
-    )
-    n_invalid = int(np.sum(~finite_mask))
-    if n_invalid > 0:
-        warnings.warn(
-            f"Removed {n_invalid} non-finite (NaN/Inf) entries from optical data.",
-            UserWarning,
-            stacklevel=2,
-        )
-        energy = energy[finite_mask]
-        eps_real = eps_real[finite_mask]
-        eps_imag = eps_imag[finite_mask]
-
-    if energy.size < 2:
-        raise ValueError("OpticalData contains fewer than 2 finite data points.")
-
-    if np.any(np.diff(energy) < 0.0):
-        warnings.warn(
-            "Energy grid was unsorted; automatically sorted in ascending order.",
-            UserWarning,
-            stacklevel=2,
-        )
-        order = np.argsort(energy, kind="mergesort")
-        energy = energy[order]
-        eps_real = eps_real[order]
-        eps_imag = eps_imag[order]
-
-    if np.any(eps_imag < 0.0):
-        warnings.warn(
-            "Negative values found in eps_imag; enforcing eps_imag >= 0 by clipping.",
-            UserWarning,
-            stacklevel=2,
-        )
-        eps_imag = np.maximum(eps_imag, 0.0)
-
-    e_max = float(np.max(energy))
-    if e_max <= _RY_HA_MAX_ENERGY_THRESHOLD_EV:
-        warnings.warn(
-            f"Maximum photon energy is {e_max:.4g}, which is unusually low for eV and "
-            "suggests Rydberg (Ry) or Hartree (Ha) units instead of eV. Verify energy units.",
-            UserWarning,
-            stacklevel=2,
-        )
-
-    eg = float(data.eg)
-    eg_da = float(data.eg_da)
-    if not (np.isfinite(eg) and np.isfinite(eg_da)) or eg < 0.0 or eg_da < 0.0:
-        raise ValueError(f"Band gaps eg ({eg}) and eg_da ({eg_da}) must be finite and >= 0.")
-
-    if eg_da < eg:
-        warnings.warn(
-            f"Direct-allowed gap eg_da ({eg_da:.4f} eV) is smaller than fundamental gap "
-            f"eg ({eg:.4f} eV); clamping eg_da = eg.",
-            UserWarning,
-            stacklevel=2,
-        )
-        eg_da = eg
-
-    return OpticalData(
-        energy=energy,
-        eps_real=eps_real,
-        eps_imag=eps_imag,
-        eg=eg,
-        eg_da=eg_da,
-    )
+    e1m, e2m = e1.mean(axis=1), e2.mean(axis=1)
+    rep.eps1_lowE, rep.eps2_lowE = float(e1m[0]), float(e2m[0])
+    rep.eps2_ref = float(np.interp(e_ref_ev, E, e2m))
+    rep.eps2_divergence_ratio = float(rep.eps2_lowE / max(rep.eps2_ref, 1e-12))
+    if rep.header_intraband:
+        rep.metallic_reasons.append(f"header: intraband (Drude) terms added, w_p={rep.header_wp_ev}")
+    if rep.eps1_lowE < 0:
+        rep.metallic_reasons.append(f"eps1(E_min)={rep.eps1_lowE:.3g} < 0")
+    if rep.eps2_lowE > eps2_abs_threshold and rep.eps2_divergence_ratio > divergence_ratio_threshold:
+        rep.metallic_reasons.append(
+            f"eps2 diverges at low E (eps2(E_min)={rep.eps2_lowE:.3g}, ratio={rep.eps2_divergence_ratio:.3g})")
+    rep.is_metallic_or_drude = bool(rep.metallic_reasons)
+    if rep.is_metallic_or_drude:
+        note("metallic/Drude response detected: " + "; ".join(rep.metallic_reasons))
+    if one_d:
+        e1, e2 = e1[:, 0], e2[:, 0]
+    return E, e1, e2, rep

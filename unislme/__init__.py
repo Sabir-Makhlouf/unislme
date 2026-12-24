@@ -1,54 +1,31 @@
-"""UniSLME: Unified SLME and Photovoltaic Post-Processor for DFT Codes."""
+"""unislme -- WIEN2k-native SLME and extended detailed-balance PV analysis.
 
-__version__ = "0.1.0"
-__author__ = "Dr. Sabir Makhlouf"
-__email__ = "sabir.makhlouf@gmail.com"
+Author : Dr. Sabir Makhlouf (sabir.makhlouf@gmail.com), LMSSEF Laboratory,
+         University of Larbi Ben M'hidi, Oum El Bouaghi 04000, Algeria
+License: MIT   DOI: 10.5281/zenodo.24587150
+"""
+__version__ = "0.2.0"
+__author__ = "Sabir Makhlouf"
+__doi__ = "10.5281/zenodo.24587150"
 
-from .core import (
-    OpticalData,
-    OpticalProperties,
-    SLMEResult,
-    SweepResult,
-    calculate_slme,
-    compute_optical_constants,
-    compute_optical_properties,
-    load_spectrum,
-    run_2d_sweep,
-    validate_optical_data,
+CITATION = (
+    "S. Makhlouf, unislme v0.2.0: WIEN2k-native Spectroscopic Limited Maximum Efficiency (SLME) "
+    "and extended detailed-balance photovoltaic analysis, Zenodo (2026). "
+    "https://doi.org/10.5281/zenodo.24587150"
 )
-from .parsers import (
-    PARSER_REGISTRY,
-    get_parser,
-    list_parsers,
-    parse_generic,
-    parse_optical_file,
-    parse_qe,
-    parse_vasp,
-    parse_wien2k,
-    register_parser,
-)
+BIBTEX = """@software{makhlouf_unislme_2026,
+  author    = {Makhlouf, Sabir},
+  title     = {unislme: WIEN2k-native SLME and extended detailed-balance PV analysis},
+  version   = {0.2.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24587150},
+  url       = {https://github.com/Sabir-Makhlouf/unislme}
+}"""
 
-__all__ = [
-    "PARSER_REGISTRY",
-    "OpticalData",
-    "OpticalProperties",
-    "SLMEResult",
-    "SweepResult",
-    "__author__",
-    "__email__",
-    "__version__",
-    "calculate_slme",
-    "compute_optical_constants",
-    "compute_optical_properties",
-    "get_parser",
-    "list_parsers",
-    "load_spectrum",
-    "parse_generic",
-    "parse_optical_file",
-    "parse_qe",
-    "parse_vasp",
-    "parse_wien2k",
-    "register_parser",
-    "run_2d_sweep",
-    "validate_optical_data",
-]
+from .core import (  # noqa: E402,F401
+    SLMEResult, ValidationReport, apply_scissor, calculate_slme, load_spectrum, optical_constants,
+    sq_limit_analytic, sq_limit_numeric, sweep_2d, validate_optical_data,
+)
+from .parsers import load_wien2k_folder, parse_epsilon  # noqa: E402,F401
+from .material import prepare_material  # noqa: E402,F401

@@ -1,0 +1,1146 @@
+
+:LABEL1: Calculations in /home/sabir/wien2k-cases/WIEN2k_cifs_UniSLME_v2/Al_Drude
+:LABEL2: on SabirM at Wed Dec 23 22:49:48 CET 2026
+:LABEL3: using WIEN2k_21.1 (Release 14/4/2021) in /home/sabir/WIEN2k_21.1
+
+:LABEL4: using the command: run_lapw -ec 0.0001 -cc 0.0001
+
+ Euler-Maclaurian Coulomb
+ Consistent 3/8+Simpson combinations at start/end
+ New Mode for Coulomb Integral
+ Extension of core to zero
+ LDM version in phi
+ Fifth-order quadrature in outwin
+ Lebedev-Laikov Grid in lapw0
+
+
+            ---------
+:ITE001:  1. ITERATION
+            ---------
+
+:NATO :    1 INDEPENDENT AND    1 TOTAL ATOMS IN UNITCELL
+       SUBSTANCE: blebleble                                                   
+
+       LATTICE                      = F   
+:POT  : POTENTIAL OPTION EX_PBE EC_PBE VX_PBE VC_PBE
+:LAT  : LATTICE CONSTANTS=  7.65245  7.65245  7.65245    1.571    1.571    1.571
+:VOL  : UNIT CELL VOLUME =     112.03168
+       MODE OF CALCULATION IS       = RELA
+       NON-SPINPOLARIZED CALCULATION
+:IFFT  : FFT-parameters:   60   60   60 Factor: 2.00
+
+
+   CONVERGENCE PARAMETER FOR PSEUDOCHARGE: NCON=  9
+   MAXIMAL VALUE OF RMT(JATOM)*ABSK(NKK) : RK  =23.90989
+
+
+:VKCOUL :  VK-COUL convergence: 0.154E-05
+ Lebedev grid of          350
+:VCOUL001 ATOMNUMBER=  1 Al      VCOUL-ZERO =  0.12980E+00
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.7134999E-04
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.7134999E-04
+:DEN  : DENSITY INTEGRAL  =          -227.10612630   (Ry)
+       ELS_POTENTIAL_AT Z=0 and Z=0.5:  -1.46304  -1.46304
+       ELS_POTENTIAL_AT Y=0 and Y=0.5:   0.00000   0.00000
+:VZERO:v0,v0c,v0x  -2.27325  -1.46304  -0.81021 v5,v5c,v5x  -2.27325  -1.46304  -0.81021
+:VZERY:v0,v0c,v0x  -0.71963   0.00000  -0.71963 v5,v5c,v5x  -0.71963   0.00000  -0.71963
+:VZERX:v0,v0c,v0x  -0.71963   0.00000  -0.71963 v5,v5c,v5x  -0.71963   0.00000  -0.71963
+:LMAX-WF:   10   Non-Spherical LMAX:   4
+
+          ATOMIC SPHERE DEPENDENT PARAMETERS FOR ATOM  Al        
+:e__0001: OVERALL ENERGY PARAMETER IS    0.3000
+          OVERALL BASIS SET ON ATOM IS LAPW
+:E1_0001: E( 1)=    0.3000
+             APW+lo
+:E1_0001: E( 1)=   -4.1774   E(BOTTOM)=   -4.223   E(TOP)=   -4.132  0  1   161
+             LOCAL ORBITAL
+:E0_0001: E( 0)=    0.3000
+             APW+lo
+
+       K=  0.000000  0.000000  0.000000            1
+:RKM  : MATRIX SIZE    72LOs:   7  RKM= 6.57  WEIGHT= 1.00  PGR:    
+       EIGENVALUES ARE:
+:EIG00001:      -4.1655281   -4.1655281   -4.1655281   -0.2749414    1.4684276
+:EIG00006:       1.4684276    1.4684276    1.5777134    1.5777134    1.5777134
+:EIG00011:       1.7436995    1.9695485    1.9695485
+       ********************************************************
+
+:KPT   :      NUMBER OF K-POINTS:    47
+:GAP (global)   :    0.0    Ry =     0.0   eV (metal)
+         Bandranges (emin - emax) and occupancy:
+:BAN00001:   1   -4.167348   -4.165528  2.00000000
+:BAN00002:   2   -4.166656   -4.165528  2.00000000
+:BAN00003:   3   -4.166328   -4.165528  2.00000000
+:BAN00004:   4   -0.274941    0.424277  2.00000000
+:BAN00005:   5    0.220991    1.468428  1.00000000
+:BAN00006:   6    0.546315    1.468428  0.00000000
+:BAN00007:   7    0.666315    1.520152  0.00000000
+:BAN00008:   8    0.951631    1.623974  0.00000000
+:BAN00009:   9    1.205548    1.926083  0.00000000
+:BAN00010:  10    1.577713    1.991411  0.00000000
+        Energy to separate low and high energystates:   -0.32494
+
+
+:NOE  : NUMBER OF ELECTRONS          =    9.000
+
+:FER  : F E R M I - ENERGY(TETRAH.M.)=   0.5447115369
+:GMA  : POTENTIAL AND CHARGE CUT-OFF  12.00 Ry**.5
+
+:POS001: ATOM    1 X,Y,Z = 0.00000 0.00000 0.00000  MULT= 1  ZZ= 13.000  Al        
+
+       LMMAX  5
+       LM=   0 0  4 0  4 4  6 0  6 4
+
+:CHA001: TOTAL VALENCE CHARGE INSIDE SPHERE   1 =   6.8560    (RMT=  2.0000 )
+:PCS001: PARTIAL CHARGES SPHERE =  1 S,P,D,F,      D-EG,D-T2G 
+:QTL001: 0.4407 6.3558 0.0574 0.0020 0.0000 0.0000 0.0000 0.0172 0.0402 0.0000 0.0000 0.0000
+        Q-s-low E-s-low   Q-p-low E-p-low   Q-d-low E-d-low   Q-f-low E-f-low
+:EPL001:  0.0000 10.0000    5.9873 -4.1663    0.0000 10.0000    0.0000 10.0000
+        Q-s-hi  E-s-hi    Q-p-hi  E-p-hi    Q-d-hi  E-d-hi    Q-f-hi  E-f-hi 
+:EPH001:  0.4407  0.1366    0.3685  0.2890    0.0574  0.3680    0.0020  0.3717
+
+:CHA  : TOTAL VALENCE CHARGE INSIDE UNIT CELL =       9.000000
+
+:SUM  : SUM OF EIGENVALUES =         -24.347017160
+
+
+        1.ATOM      Al                    2 CORE STATES
+:1S 001: 1S                -110.097379827 Ry
+:2S 001: 2S                  -6.997866314 Ry
+:CINT001 Core Integral Atom   1    3.99861799
+
+       DENSITY AT NUCLEUS
+        JATOM        VALENCE       SEMI-CORE          CORE           TOTAL
+:RTO001:   1        4.087776        0.000000     1486.833934     1490.921710
+     
+       CHARGES OF NEW CHARGE DENSITY
+:NTO   : INTERSTITIAL CHARGE =     2.144035
+:NPC   : INTERSTITIAL CHARGE =     1.112240
+:NTO001: CHARGE SPHERE  1    =    10.854583
+
+:NEC01: NUCLEAR AND ELECTRONIC CHARGE     13.00000    12.99862
+     
+       CHARGES OF OLD CHARGE DENSITY
+:OTO   : INTERSTITIAL CHARGE =     2.000269
+:OPC   : INTERSTITIAL CHARGE =     1.620686
+:OTO001: CHARGE SPHERE  1    =    10.999784
+
+:NEC02: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00005
+     
+       CONVERGENCE TEST
+:DTO001: DIFFERENCE IN SPHERE  1 =  0.1343515
+
+:DIS  :  CHARGE DISTANCE       ( 0.1343515 for atom    1 spin 1)      0.1343515
+ 
+******************************************************
+* MULTISECANT MIXING VER9 RELEASE 10.8.2             *
+* Standard Mode with step bound                      *
+* Multisecant MSR1 Algorithm                         *
+* Regularization       2.000E-04                     *
+* Minimum Greed        1.000E-03                     *
+* Max Number of Memory Steps    8                    *
+******************************************************
+ 
+
+:FULLRMS/Atom   0.5209254038
+:PLANE:  PW TOTAL      1.3291 DISTAN   5.03E-01 %  3.79E+01
+:CHARG:  CLM/ATOM     72.1044 DISTAN   1.35E-01 %  1.87E-01
+
+Step History
+        Dmix         Dmixt        Red     Pred      Step      Lambda    MagAbs    Beta
+  1   3.5000E-02   3.5000E-02 -1.00E+00  1.00E+00 -1.00E+01  1.00E+00  1.82E-02  1.00E+00
+:INFO :  Note, Pratt in use
+:TRUST: Step 1.50E-01 Charge 3.25E-02 (e) CTO  2.00E-01 (e) PW  2.00E-01 (e)
+Performing Pseudo Compensation  15  64
+Final Pseudo Compensation Rescaling     1.00012E+00
+:MIX  :   PRATT  REGULARIZATION:  2.00E-04 GREED: 0.03500                 
+     
+       CHARGES OF MIXED CHARGE DENSITY
+:CTO   : INTERSTITIAL CHARGE =     2.005298
+:CPC   : INTERSTITIAL CHARGE =     1.289023
+:CTO001: CHARGE SPHERE  1    =    10.994702
+
+:NEC03: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+
+PW CHANGE     H    K    L      Current       Change    Residue
+:PTO001:      0    0    0  2.94052655E-02 -2.915E-03 -3.236E-03
+:PTO002:     -1   -1   -1  1.66399861E-02 -1.775E-02 -2.457E-02
+:PTO003:      0    0   -2  3.87012726E-03 -1.214E-02 -1.784E-02
+:PTO004:      0   -2   -2 -6.46024777E-03 -1.608E-02 -1.384E-02
+:PTO005:     -1   -1   -3 -1.14887242E-02 -2.375E-02 -1.841E-02
+:PTO006:     -2   -2   -2 -3.50181313E-03 -7.132E-03 -4.977E-03
+:PTO007:      0    0   -4 -1.77201304E-03 -3.542E-03 -2.609E-03
+:PTO008:     -1   -3   -3 -5.11618420E-03 -1.030E-02 -7.326E-03
+:PTO009:      0   -2   -4 -4.57771802E-03 -9.256E-03 -6.699E-03
+:PTO010:     -2   -2   -4 -2.84647543E-03 -5.994E-03 -4.537E-03
+:PTO011:     -3   -3   -3 -6.35391015E-04 -1.436E-03 -1.160E-03
+:PTO012:     -1   -1   -5 -1.90681187E-03 -4.309E-03 -3.499E-03
+
+:ENE  : ********** TOTAL ENERGY IN Ry =         -485.64363574
+
+ Euler-Maclaurian Coulomb
+ Consistent 3/8+Simpson combinations at start/end
+ New Mode for Coulomb Integral
+ Extension of core to zero
+ LDM version in phi
+ Fifth-order quadrature in outwin
+ Lebedev-Laikov Grid in lapw0
+
+
+            ---------
+:ITE002:  2. ITERATION
+            ---------
+
+:NATO :    1 INDEPENDENT AND    1 TOTAL ATOMS IN UNITCELL
+       SUBSTANCE: blebleble                                                   
+
+       LATTICE                      = F   
+:POT  : POTENTIAL OPTION EX_PBE EC_PBE VX_PBE VC_PBE
+:LAT  : LATTICE CONSTANTS=  7.65245  7.65245  7.65245    1.571    1.571    1.571
+:VOL  : UNIT CELL VOLUME =     112.03168
+       MODE OF CALCULATION IS       = RELA
+       NON-SPINPOLARIZED CALCULATION
+:IFFT  : FFT-parameters:   60   60   60 Factor: 2.00
+
+
+   CONVERGENCE PARAMETER FOR PSEUDOCHARGE: NCON=  9
+   MAXIMAL VALUE OF RMT(JATOM)*ABSK(NKK) : RK  =23.90989
+
+
+:VKCOUL :  VK-COUL convergence: 0.152E-05
+ Lebedev grid of          350
+:VCOUL001 ATOMNUMBER=  1 Al      VCOUL-ZERO =  0.12565E+00
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.7121619E-04
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.7121619E-04
+:DEN  : DENSITY INTEGRAL  =          -227.02164885   (Ry)
+       ELS_POTENTIAL_AT Z=0 and Z=0.5:  -1.43902  -1.43902
+       ELS_POTENTIAL_AT Y=0 and Y=0.5:   0.00000   0.00000
+:VZERO:v0,v0c,v0x  -2.14359  -1.43902  -0.70457 v5,v5c,v5x  -2.14359  -1.43902  -0.70457
+:VZERY:v0,v0c,v0x  -0.70557   0.00000  -0.70557 v5,v5c,v5x  -0.70557   0.00000  -0.70557
+:VZERX:v0,v0c,v0x  -0.70557   0.00000  -0.70557 v5,v5c,v5x  -0.70557   0.00000  -0.70557
+:LMAX-WF:   10   Non-Spherical LMAX:   4
+
+          ATOMIC SPHERE DEPENDENT PARAMETERS FOR ATOM  Al        
+:e__0001: OVERALL ENERGY PARAMETER IS    0.3298
+          OVERALL BASIS SET ON ATOM IS LAPW
+:E1_0001: E( 1)=    0.3298
+             APW+lo
+:E1_0001: E( 1)=   -4.1844   E(BOTTOM)=   -4.230   E(TOP)=   -4.139  0  1   156
+             LOCAL ORBITAL
+:E0_0001: E( 0)=    0.3298
+             APW+lo
+
+       K=  0.000000  0.000000  0.000000            1
+:RKM  : MATRIX SIZE    72LOs:   7  RKM= 6.57  WEIGHT= 1.00  PGR:    
+       EIGENVALUES ARE:
+:EIG00001:      -4.1725543   -4.1725543   -4.1725543   -0.2789314    1.4642842
+:EIG00006:       1.4642842    1.4642842    1.5734457    1.5734457    1.5734457
+:EIG00011:       1.7398290    1.9651631    1.9651631
+       ********************************************************
+
+:KPT   :      NUMBER OF K-POINTS:    47
+:GAP (global)   :    0.0    Ry =     0.0   eV (metal)
+         Bandranges (emin - emax) and occupancy:
+:BAN00001:   1   -4.174370   -4.172554  2.00000000
+:BAN00002:   2   -4.173680   -4.172554  2.00000000
+:BAN00003:   3   -4.173352   -4.172554  2.00000000
+:BAN00004:   4   -0.278931    0.420250  2.00000000
+:BAN00005:   5    0.216916    1.464284  1.00000000
+:BAN00006:   6    0.542289    1.464284  0.00000000
+:BAN00007:   7    0.662190    1.515997  0.00000000
+:BAN00008:   8    0.947533    1.619832  0.00000000
+:BAN00009:   9    1.201437    1.921812  0.00000000
+:BAN00010:  10    1.573446    2.029300  0.00000000
+        Energy to separate low and high energystates:   -0.32893
+
+
+:NOE  : NUMBER OF ELECTRONS          =    9.000
+
+:FER  : F E R M I - ENERGY(TETRAH.M.)=   0.5407022015
+:GMA  : POTENTIAL AND CHARGE CUT-OFF  12.00 Ry**.5
+
+:POS001: ATOM    1 X,Y,Z = 0.00000 0.00000 0.00000  MULT= 1  ZZ= 13.000  Al        
+
+       LMMAX  5
+       LM=   0 0  4 0  4 4  6 0  6 4
+
+:CHA001: TOTAL VALENCE CHARGE INSIDE SPHERE   1 =   6.8563    (RMT=  2.0000 )
+:PCS001: PARTIAL CHARGES SPHERE =  1 S,P,D,F,      D-EG,D-T2G 
+:QTL001: 0.4410 6.3559 0.0574 0.0020 0.0000 0.0000 0.0000 0.0171 0.0402 0.0000 0.0000 0.0000
+        Q-s-low E-s-low   Q-p-low E-p-low   Q-d-low E-d-low   Q-f-low E-f-low
+:EPL001:  0.0000 10.0000    5.9873 -4.1733    0.0000 10.0000    0.0000 10.0000
+        Q-s-hi  E-s-hi    Q-p-hi  E-p-hi    Q-d-hi  E-d-hi    Q-f-hi  E-f-hi 
+:EPH001:  0.4410  0.1326    0.3686  0.2850    0.0574  0.3640    0.0020  0.3676
+
+:CHA  : TOTAL VALENCE CHARGE INSIDE UNIT CELL =       9.000000
+
+:SUM  : SUM OF EIGENVALUES =         -24.401194915
+
+
+        1.ATOM      Al                    2 CORE STATES
+:1S 001: 1S                -110.105452685 Ry
+:2S 001: 2S                  -7.004872556 Ry
+:CINT001 Core Integral Atom   1    3.99862009
+
+       DENSITY AT NUCLEUS
+        JATOM        VALENCE       SEMI-CORE          CORE           TOTAL
+:RTO001:   1        4.089205        0.000000     1486.846819     1490.936024
+     
+       CHARGES OF NEW CHARGE DENSITY
+:NTO   : INTERSTITIAL CHARGE =     2.143657
+:NPC   : INTERSTITIAL CHARGE =     1.112590
+:NTO001: CHARGE SPHERE  1    =    10.854964
+
+:NEC01: NUCLEAR AND ELECTRONIC CHARGE     13.00000    12.99862
+     
+       CHARGES OF OLD CHARGE DENSITY
+:OTO   : INTERSTITIAL CHARGE =     2.005298
+:OPC   : INTERSTITIAL CHARGE =     1.289023
+:OTO001: CHARGE SPHERE  1    =    10.994702
+
+:NEC02: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+     
+       CONVERGENCE TEST
+:DTO001: DIFFERENCE IN SPHERE  1 =  0.1289788
+
+:DIS  :  CHARGE DISTANCE       ( 0.1289788 for atom    1 spin 1)      0.1289788
+ 
+******************************************************
+* MULTISECANT MIXING VER9 RELEASE 10.8.2             *
+* Standard Mode with step bound                      *
+* Multisecant MSR1 Algorithm                         *
+* Regularization       2.000E-04                     *
+* Minimum Greed        1.000E-03                     *
+* Max Number of Memory Steps    8                    *
+******************************************************
+ 
+
+:FULLRMS/Atom   0.1926242447
+:PLANE:  PW TOTAL      1.1352 DISTAN   1.43E-01 %  1.26E+01
+:CHARG:  CLM/ATOM     72.1013 DISTAN   1.29E-01 %  1.79E-01
+
+Step History
+        Dmix         Dmixt        Red     Pred      Step      Lambda    MagAbs    Beta
+  1   3.5000E-02   3.5000E-02 -1.00E+00  1.00E+00 -1.00E+01  1.00E+00  1.82E-02  1.00E+00
+  2   3.5000E-02   3.5000E-02 -1.00E+00  1.00E+00 -1.00E+01  1.00E+00  1.82E-02  1.00E+00
+:INFO :  Number of Memory Steps    1 Skipping    0
+
+:PREDicted Charge, CTotal, PW Trust   2.94E-02   2.94E-02   7.25E-02
+:PREDicted DMix, Beta, BLim           3.70E-01   1.00E+00   2.50E-01
+
+Eigenvalues, unscaled except for SY+YY with Slambda=   1.00000 Ylambda=   1.00000
+   #     SY Real       SY Imag         SS            YY        SY+YY Real     SY+YY Imag
+   1   4.99867E-01   0.00000E+00   4.99611E-01   5.00133E-01   1.00000E+00   0.00000E+00
+ 
+:TRUST: Step 2.11E-01 Charge 3.56E-02 (e) CTO  7.74E-02 (e) PW  1.00E-01 (e)
+:DTRUS:  Lambda   1.051E+00 Increment   9.548E-15 Iterations    52 DMIX   1.806E-01
+:INFOA:  Angle SubSpace to MSR1      0.00
+:DIRM :  MEMORY  1/8  RED  0.37 PRED  1.00 NEXT  0.98
+:INFO :  Limited by Atoms F by Step T
+
+:DIRP :  |MSR1|= 3.319E-02 |PRATT|= 1.427E-01 ANGLE=  24.1 DEGREES
+:DIRQ :  |MSR1|= 2.351E-02 |PRATT|= 1.294E-01 ANGLE=   0.1 DEGREES
+:DIRT :  |MSR1|= 4.068E-02 |PRATT|= 1.926E-01 ANGLE=  20.0 DEGREES
+:MIX  :   MSD1   REGULARIZATION:  2.00E-04 GREED: 0.37044  LMStep 0.49  0.2112 Step           
+     
+       CHARGES OF MIXED CHARGE DENSITY
+:CTO   : INTERSTITIAL CHARGE =     2.030699
+:CPC   : INTERSTITIAL CHARGE =     1.246487
+:CTO001: CHARGE SPHERE  1    =    10.969301
+
+:NEC03: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+
+PW CHANGE     H    K    L      Current       Change    Residue
+:PTO001:      0    0    0  2.92523148E-02 -1.530E-04 -3.211E-04
+:PTO002:     -1   -1   -1  1.48350425E-02 -1.805E-03 -6.794E-03
+:PTO003:      0    0   -2  2.44637468E-03 -1.424E-03 -5.693E-03
+:PTO004:      0   -2   -2 -6.57862425E-03 -1.184E-04  2.244E-03
+:PTO005:     -1   -1   -3 -1.12987979E-02  1.899E-04  5.333E-03
+:PTO006:     -2   -2   -2 -3.34440633E-03  1.574E-04  2.157E-03
+:PTO007:      0    0   -4 -1.71873718E-03  5.328E-05  9.335E-04
+:PTO008:     -1   -3   -3 -4.91434174E-03  2.018E-04  2.975E-03
+:PTO009:      0   -2   -4 -4.41738743E-03  1.603E-04  2.557E-03
+:PTO010:     -2   -2   -4 -2.77828758E-03  6.819E-05  1.458E-03
+:PTO011:     -3   -3   -3 -6.32284500E-04  3.107E-06  2.761E-04
+:PTO012:     -1   -1   -5 -1.90077184E-03  6.040E-06  8.102E-04
+
+:ENE  : ********** TOTAL ENERGY IN Ry =         -485.64349425
+
+ Euler-Maclaurian Coulomb
+ Consistent 3/8+Simpson combinations at start/end
+ New Mode for Coulomb Integral
+ Extension of core to zero
+ LDM version in phi
+ Fifth-order quadrature in outwin
+ Lebedev-Laikov Grid in lapw0
+
+
+            ---------
+:ITE003:  3. ITERATION
+            ---------
+
+:NATO :    1 INDEPENDENT AND    1 TOTAL ATOMS IN UNITCELL
+       SUBSTANCE: blebleble                                                   
+
+       LATTICE                      = F   
+:POT  : POTENTIAL OPTION EX_PBE EC_PBE VX_PBE VC_PBE
+:LAT  : LATTICE CONSTANTS=  7.65245  7.65245  7.65245    1.571    1.571    1.571
+:VOL  : UNIT CELL VOLUME =     112.03168
+       MODE OF CALCULATION IS       = RELA
+       NON-SPINPOLARIZED CALCULATION
+:IFFT  : FFT-parameters:   60   60   60 Factor: 2.00
+
+
+   CONVERGENCE PARAMETER FOR PSEUDOCHARGE: NCON=  9
+   MAXIMAL VALUE OF RMT(JATOM)*ABSK(NKK) : RK  =23.90989
+
+
+:VKCOUL :  VK-COUL convergence: 0.149E-05
+ Lebedev grid of          350
+:VCOUL001 ATOMNUMBER=  1 Al      VCOUL-ZERO =  0.12353E+00
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.6885353E-04
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.6885353E-04
+:DEN  : DENSITY INTEGRAL  =          -226.84388640   (Ry)
+       ELS_POTENTIAL_AT Z=0 and Z=0.5:  -1.44454  -1.44454
+       ELS_POTENTIAL_AT Y=0 and Y=0.5:   0.00000   0.00000
+:VZERO:v0,v0c,v0x  -2.12958  -1.44454  -0.68504 v5,v5c,v5x  -2.12958  -1.44454  -0.68504
+:VZERY:v0,v0c,v0x  -0.70491   0.00000  -0.70491 v5,v5c,v5x  -0.70491   0.00000  -0.70491
+:VZERX:v0,v0c,v0x  -0.70491   0.00000  -0.70491 v5,v5c,v5x  -0.70491   0.00000  -0.70491
+:LMAX-WF:   10   Non-Spherical LMAX:   4
+
+          ATOMIC SPHERE DEPENDENT PARAMETERS FOR ATOM  Al        
+:e__0001: OVERALL ENERGY PARAMETER IS    0.3371
+          OVERALL BASIS SET ON ATOM IS LAPW
+:E1_0001: E( 1)=    0.3371
+             APW+lo
+:E1_0001: E( 1)=   -4.2007   E(BOTTOM)=   -4.246   E(TOP)=   -4.156  0  1   156
+             LOCAL ORBITAL
+:E0_0001: E( 0)=    0.3371
+             APW+lo
+
+       K=  0.000000  0.000000  0.000000            1
+:RKM  : MATRIX SIZE    72LOs:   7  RKM= 6.57  WEIGHT= 1.00  PGR:    
+       EIGENVALUES ARE:
+:EIG00001:      -4.1888906   -4.1888906   -4.1888906   -0.2801697    1.4627377
+:EIG00006:       1.4627377    1.4627377    1.5709776    1.5709776    1.5709776
+:EIG00011:       1.7392059    1.9631555    1.9631555
+       ********************************************************
+
+:KPT   :      NUMBER OF K-POINTS:    47
+:GAP (global)   :    0.0    Ry =     0.0   eV (metal)
+         Bandranges (emin - emax) and occupancy:
+:BAN00001:   1   -4.190686   -4.188891  2.00000000
+:BAN00002:   2   -4.190002   -4.188891  2.00000000
+:BAN00003:   3   -4.189680   -4.188891  2.00000000
+:BAN00004:   4   -0.280170    0.418867  2.00000000
+:BAN00005:   5    0.215265    1.462738  1.00000000
+:BAN00006:   6    0.540908    1.462738  0.00000000
+:BAN00007:   7    0.660272    1.514432  0.00000000
+:BAN00008:   8    0.945789    1.618046  0.00000000
+:BAN00009:   9    1.199621    1.920027  0.00000000
+:BAN00010:  10    1.570978    2.036141  0.00000000
+        Energy to separate low and high energystates:   -0.33017
+
+
+:NOE  : NUMBER OF ELECTRONS          =    9.000
+
+:FER  : F E R M I - ENERGY(TETRAH.M.)=   0.5393883095
+:GMA  : POTENTIAL AND CHARGE CUT-OFF  12.00 Ry**.5
+
+:POS001: ATOM    1 X,Y,Z = 0.00000 0.00000 0.00000  MULT= 1  ZZ= 13.000  Al        
+
+       LMMAX  5
+       LM=   0 0  4 0  4 4  6 0  6 4
+
+:CHA001: TOTAL VALENCE CHARGE INSIDE SPHERE   1 =   6.8583    (RMT=  2.0000 )
+:PCS001: PARTIAL CHARGES SPHERE =  1 S,P,D,F,      D-EG,D-T2G 
+:QTL001: 0.4424 6.3565 0.0573 0.0020 0.0000 0.0000 0.0000 0.0171 0.0402 0.0000 0.0000 0.0000
+        Q-s-low E-s-low   Q-p-low E-p-low   Q-d-low E-d-low   Q-f-low E-f-low
+:EPL001:  0.0000 10.0000    5.9874 -4.1897    0.0000 10.0000    0.0000 10.0000
+        Q-s-hi  E-s-hi    Q-p-hi  E-p-hi    Q-d-hi  E-d-hi    Q-f-hi  E-f-hi 
+:EPH001:  0.4424  0.1314    0.3691  0.2838    0.0573  0.3626    0.0020  0.3662
+
+:CHA  : TOTAL VALENCE CHARGE INSIDE UNIT CELL =       9.000000
+
+:SUM  : SUM OF EIGENVALUES =         -24.503130758
+
+
+        1.ATOM      Al                    2 CORE STATES
+:1S 001: 1S                -110.126817295 Ry
+:2S 001: 2S                  -7.021118603 Ry
+:CINT001 Core Integral Atom   1    3.99863034
+
+       DENSITY AT NUCLEUS
+        JATOM        VALENCE       SEMI-CORE          CORE           TOTAL
+:RTO001:   1        4.103678        0.000000     1486.909610     1491.013287
+     
+       CHARGES OF NEW CHARGE DENSITY
+:NTO   : INTERSTITIAL CHARGE =     2.141734
+:NPC   : INTERSTITIAL CHARGE =     1.113919
+:NTO001: CHARGE SPHERE  1    =    10.856897
+
+:NEC01: NUCLEAR AND ELECTRONIC CHARGE     13.00000    12.99863
+     
+       CHARGES OF OLD CHARGE DENSITY
+:OTO   : INTERSTITIAL CHARGE =     2.030699
+:OPC   : INTERSTITIAL CHARGE =     1.246487
+:OTO001: CHARGE SPHERE  1    =    10.969301
+
+:NEC02: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+     
+       CONVERGENCE TEST
+:DTO001: DIFFERENCE IN SPHERE  1 =  0.1025010
+
+:DIS  :  CHARGE DISTANCE       ( 0.1025010 for atom    1 spin 1)      0.1025010
+ 
+******************************************************
+* MULTISECANT MIXING VER9 RELEASE 10.8.2             *
+* Standard Mode with step bound                      *
+* Multisecant MSR1 Algorithm                         *
+* Regularization       2.000E-04                     *
+* Minimum Greed        1.000E-03                     *
+* Max Number of Memory Steps    8                    *
+******************************************************
+ 
+
+:FULLRMS/Atom   0.1523023117
+:PLANE:  PW TOTAL      1.1240 DISTAN   1.12E-01 %  1.00E+01
+:CHARG:  CLM/ATOM     72.0861 DISTAN   1.03E-01 %  1.43E-01
+
+Step History
+        Dmix         Dmixt        Red     Pred      Step      Lambda    MagAbs    Beta
+  1   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  2   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  3   3.7044E-01   1.8064E-01 -1.00E+00  9.78E-01  2.11E-01  1.00E+00  4.07E-02  1.00E+00
+:INFO :  Number of Memory Steps    2 Skipping    0
+
+:PREDicted Charge, CTotal, PW Trust   1.21E-01   1.21E-01   3.58E-02
+:PREDicted DMix, Beta, BLim           9.66E-01   1.00E+00   9.76E-01
+
+Eigenvalues, unscaled except for SY+YY with Slambda=   1.02767 Ylambda=   1.00000
+   #     SY Real       SY Imag         SS            YY        SY+YY Real     SY+YY Imag
+   1   7.69447E-01   0.00000E+00   7.47189E-01   8.11727E-01   1.60172E+00   0.00000E+00
+   2   1.85831E-01   0.00000E+00   1.75949E-01   2.06567E-01   3.98283E-01   0.00000E+00
+ 
+:INFO :  Singular value  1.602E+00 Weight  1.000E+00 Projection -1.048E-01
+:INFO :  Singular value  3.983E-01 Weight  1.000E+00 Projection  2.500E-01
+:RANK :  ACTIVE   2.00/2  = 100.00 % ; YY RANK   2.00/2  = 100.00 %
+:TRUST: Step 5.89E-01 Charge 2.23E-02 (e) CTO  5.37E-02 (e) PW  7.23E-02 (e)
+:DTRUS:  Lambda   7.278E-01 Increment   8.660E-15 Iterations    47 DMIX   3.932E-01
+:INFOA:  Angle SubSpace to MSR1      0.29
+:DIRM :  MEMORY  2/8  RED  0.79 PRED  0.98 NEXT  0.46
+:INFO :  Limited by Atoms F by Step T
+
+:DIRP :  |MSR1|= 6.647E-02 |PRATT|= 1.124E-01 ANGLE=   1.6 DEGREES
+:DIRQ :  |MSR1|= 6.026E-02 |PRATT|= 1.028E-01 ANGLE=  13.1 DEGREES
+:DIRT :  |MSR1|= 8.972E-02 |PRATT|= 1.523E-01 ANGLE=   8.9 DEGREES
+:MIX  :   MSR1   REGULARIZATION:  3.20E-04 GREED: 0.61739  LMStep 0.64  0.5891 Step           
+     
+       CHARGES OF MIXED CHARGE DENSITY
+:CTO   : INTERSTITIAL CHARGE =     2.095915
+:CPC   : INTERSTITIAL CHARGE =     1.169172
+:CTO001: CHARGE SPHERE  1    =    10.904085
+
+:NEC03: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+
+PW CHANGE     H    K    L      Current       Change    Residue
+:PTO001:      0    0    0  2.91443226E-02 -1.080E-04 -1.736E-04
+:PTO002:     -1   -1   -1  1.20522751E-02 -2.783E-03 -4.884E-03
+:PTO003:      0    0   -2 -9.11568206E-05 -2.538E-03 -4.259E-03
+:PTO004:      0   -2   -2 -5.14741427E-03  1.431E-03  2.355E-03
+:PTO005:     -1   -1   -3 -8.18851168E-03  3.110E-03  5.132E-03
+:PTO006:     -2   -2   -2 -2.12014197E-03  1.224E-03  2.005E-03
+:PTO007:      0    0   -4 -1.18408390E-03  5.347E-04  8.799E-04
+:PTO008:     -1   -3   -3 -3.21706438E-03  1.697E-03  2.779E-03
+:PTO009:      0   -2   -4 -2.95023019E-03  1.467E-03  2.402E-03
+:PTO010:     -2   -2   -4 -1.92055724E-03  8.577E-04  1.396E-03
+:PTO011:     -3   -3   -3 -4.62327023E-04  1.700E-04  2.748E-04
+:PTO012:     -1   -1   -5 -1.40112620E-03  4.996E-04  8.090E-04
+
+:ENE  : ********** TOTAL ENERGY IN Ry =         -485.64288895
+
+ Euler-Maclaurian Coulomb
+ Consistent 3/8+Simpson combinations at start/end
+ New Mode for Coulomb Integral
+ Extension of core to zero
+ LDM version in phi
+ Fifth-order quadrature in outwin
+ Lebedev-Laikov Grid in lapw0
+
+
+            ---------
+:ITE004:  4. ITERATION
+            ---------
+
+:NATO :    1 INDEPENDENT AND    1 TOTAL ATOMS IN UNITCELL
+       SUBSTANCE: blebleble                                                   
+
+       LATTICE                      = F   
+:POT  : POTENTIAL OPTION EX_PBE EC_PBE VX_PBE VC_PBE
+:LAT  : LATTICE CONSTANTS=  7.65245  7.65245  7.65245    1.571    1.571    1.571
+:VOL  : UNIT CELL VOLUME =     112.03168
+       MODE OF CALCULATION IS       = RELA
+       NON-SPINPOLARIZED CALCULATION
+:IFFT  : FFT-parameters:   60   60   60 Factor: 2.00
+
+
+   CONVERGENCE PARAMETER FOR PSEUDOCHARGE: NCON=  9
+   MAXIMAL VALUE OF RMT(JATOM)*ABSK(NKK) : RK  =23.90989
+
+
+:VKCOUL :  VK-COUL convergence: 0.144E-05
+ Lebedev grid of          350
+:VCOUL001 ATOMNUMBER=  1 Al      VCOUL-ZERO =  0.11843E+00
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.8723314E-04
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.8723314E-04
+:DEN  : DENSITY INTEGRAL  =          -226.49630867   (Ry)
+       ELS_POTENTIAL_AT Z=0 and Z=0.5:  -1.46155  -1.46155
+       ELS_POTENTIAL_AT Y=0 and Y=0.5:   0.00000   0.00000
+:VZERO:v0,v0c,v0x  -2.14185  -1.46155  -0.68029 v5,v5c,v5x  -2.14185  -1.46155  -0.68029
+:VZERY:v0,v0c,v0x  -0.70602   0.00000  -0.70602 v5,v5c,v5x  -0.70602   0.00000  -0.70602
+:VZERX:v0,v0c,v0x  -0.70602   0.00000  -0.70602 v5,v5c,v5x  -0.70602   0.00000  -0.70602
+:LMAX-WF:   10   Non-Spherical LMAX:   4
+
+          ATOMIC SPHERE DEPENDENT PARAMETERS FOR ATOM  Al        
+:e__0001: OVERALL ENERGY PARAMETER IS    0.3386
+          OVERALL BASIS SET ON ATOM IS LAPW
+:E1_0001: E( 1)=    0.3386
+             APW+lo
+:E1_0001: E( 1)=   -4.2339   E(BOTTOM)=   -4.278   E(TOP)=   -4.190  0  1   154
+             LOCAL ORBITAL
+:E0_0001: E( 0)=    0.3386
+             APW+lo
+
+       K=  0.000000  0.000000  0.000000            1
+:RKM  : MATRIX SIZE    72LOs:   7  RKM= 6.57  WEIGHT= 1.00  PGR:    
+       EIGENVALUES ARE:
+:EIG00001:      -4.2222854   -4.2222854   -4.2222854   -0.2824100    1.4595850
+:EIG00006:       1.4595850    1.4595850    1.5660843    1.5660843    1.5660843
+:EIG00011:       1.7386506    1.9589605    1.9589605
+       ********************************************************
+
+:KPT   :      NUMBER OF K-POINTS:    47
+:GAP (global)   :    0.0    Ry =     0.0   eV (metal)
+         Bandranges (emin - emax) and occupancy:
+:BAN00001:   1   -4.224040   -4.222285  2.00000000
+:BAN00002:   2   -4.223370   -4.222285  2.00000000
+:BAN00003:   3   -4.223059   -4.222285  2.00000000
+:BAN00004:   4   -0.282410    0.416390  2.00000000
+:BAN00005:   5    0.212073    1.459585  1.00000000
+:BAN00006:   6    0.538416    1.459585  0.00000000
+:BAN00007:   7    0.656486    1.511237  0.00000000
+:BAN00008:   8    0.942450    1.614661  0.00000000
+:BAN00009:   9    1.196055    1.916339  0.00000000
+:BAN00010:  10    1.566084    2.031754  0.00000000
+        Energy to separate low and high energystates:   -0.33241
+
+
+:NOE  : NUMBER OF ELECTRONS          =    9.000
+
+:FER  : F E R M I - ENERGY(TETRAH.M.)=   0.5370040074
+:GMA  : POTENTIAL AND CHARGE CUT-OFF  12.00 Ry**.5
+
+:POS001: ATOM    1 X,Y,Z = 0.00000 0.00000 0.00000  MULT= 1  ZZ= 13.000  Al        
+
+       LMMAX  5
+       LM=   0 0  4 0  4 4  6 0  6 4
+
+:CHA001: TOTAL VALENCE CHARGE INSIDE SPHERE   1 =   6.8626    (RMT=  2.0000 )
+:PCS001: PARTIAL CHARGES SPHERE =  1 S,P,D,F,      D-EG,D-T2G 
+:QTL001: 0.4456 6.3577 0.0572 0.0020 0.0000 0.0000 0.0000 0.0169 0.0402 0.0000 0.0000 0.0000
+        Q-s-low E-s-low   Q-p-low E-p-low   Q-d-low E-d-low   Q-f-low E-f-low
+:EPL001:  0.0000 10.0000    5.9876 -4.2230    0.0000 10.0000    0.0000 10.0000
+        Q-s-hi  E-s-hi    Q-p-hi  E-p-hi    Q-d-hi  E-d-hi    Q-f-hi  E-f-hi 
+:EPH001:  0.4456  0.1294    0.3701  0.2817    0.0572  0.3600    0.0020  0.3636
+
+:CHA  : TOTAL VALENCE CHARGE INSIDE UNIT CELL =       9.000000
+
+:SUM  : SUM OF EIGENVALUES =         -24.710605686
+
+
+        1.ATOM      Al                    2 CORE STATES
+:1S 001: 1S                -110.162563623 Ry
+:2S 001: 2S                  -7.054989886 Ry
+:CINT001 Core Integral Atom   1    3.99865047
+
+       DENSITY AT NUCLEUS
+        JATOM        VALENCE       SEMI-CORE          CORE           TOTAL
+:RTO001:   1        4.139972        0.000000     1486.987653     1491.127625
+     
+       CHARGES OF NEW CHARGE DENSITY
+:NTO   : INTERSTITIAL CHARGE =     2.137376
+:NPC   : INTERSTITIAL CHARGE =     1.117297
+:NTO001: CHARGE SPHERE  1    =    10.861275
+
+:NEC01: NUCLEAR AND ELECTRONIC CHARGE     13.00000    12.99865
+     
+       CHARGES OF OLD CHARGE DENSITY
+:OTO   : INTERSTITIAL CHARGE =     2.095915
+:OPC   : INTERSTITIAL CHARGE =     1.169172
+:OTO001: CHARGE SPHERE  1    =    10.904085
+
+:NEC02: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+     
+       CONVERGENCE TEST
+:DTO001: DIFFERENCE IN SPHERE  1 =  0.0395088
+
+:DIS  :  CHARGE DISTANCE       ( 0.0395088 for atom    1 spin 1)      0.0395088
+ 
+******************************************************
+* MULTISECANT MIXING VER9 RELEASE 10.8.2             *
+* Standard Mode with step bound                      *
+* Multisecant MSR1 Algorithm                         *
+* Regularization       2.000E-04                     *
+* Minimum Greed        1.000E-03                     *
+* Max Number of Memory Steps    8                    *
+******************************************************
+ 
+
+:FULLRMS/Atom   0.0589688796
+:PLANE:  PW TOTAL      1.1095 DISTAN   4.36E-02 %  3.93E+00
+:CHARG:  CLM/ATOM     72.0576 DISTAN   3.96E-02 %  5.50E-02
+
+Step History
+        Dmix         Dmixt        Red     Pred      Step      Lambda    MagAbs    Beta
+  1   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  2   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  3   3.7044E-01   1.8064E-01  7.91E-01  9.78E-01  2.11E-01  1.00E+00  4.07E-02  1.00E+00
+  4   6.1739E-01   3.9317E-01 -1.00E+00  4.57E-01  5.89E-01  1.03E+00  8.97E-02  1.00E+00
+:INFO :  Number of Memory Steps    3 Skipping    0
+
+:PREDicted Charge, CTotal, PW Trust   1.08E-01   1.08E-01   1.97E-02
+:PREDicted DMix, Beta, BLim           1.16E+00   1.00E+00   1.66E+00
+
+Eigenvalues, unscaled except for SY+YY with Slambda=   1.03414 Ylambda=   1.00000
+   #     SY Real       SY Imag         SS            YY        SY+YY Real     SY+YY Imag
+   1   1.10175E+00   0.00000E+00   1.06646E+00   1.16767E+00   2.30699E+00   0.00000E+00
+   2   3.38564E-01   0.00000E+00   3.39439E-01   3.39201E-01   6.89352E-01   0.00000E+00
+   3   1.34715E-03   0.00000E+00   7.85189E-04   2.25272E-03   3.65645E-03   0.00000E+00
+ 
+:INFO :  Singular value  2.307E+00 Weight  1.000E+00 Projection -5.169E-02
+:INFO :  Singular value  6.893E-01 Weight  1.000E+00 Projection -3.260E-02
+:INFO :  Singular value  3.656E-03 Weight  9.843E-01 Projection -5.011E-02
+:RANK :  ACTIVE   2.98/3  =  99.48 % ; YY RANK   2.96/3  =  98.66 %
+:TRUST: Step 1.18E+00 Charge 6.17E-02 (e) CTO  8.52E-02 (e) PW  8.36E-02 (e)
+:DIRM :  MEMORY  3/8  RED  0.39 PRED  0.46 NEXT  0.06
+:DIRP :  |MSR1|= 4.221E-02 |PRATT|= 4.365E-02 ANGLE=   1.9 DEGREES
+:DIRQ :  |MSR1|= 3.782E-02 |PRATT|= 3.965E-02 ANGLE=  13.2 DEGREES
+:DIRT :  |MSR1|= 5.668E-02 |PRATT|= 5.897E-02 ANGLE=   9.0 DEGREES
+:MIX  :   MSR1   REGULARIZATION:  4.61E-04 GREED: 0.82555  Newton 1.00  0.9611                
+     
+       CHARGES OF MIXED CHARGE DENSITY
+:CTO   : INTERSTITIAL CHARGE =     2.136151
+:CPC   : INTERSTITIAL CHARGE =     1.120185
+:CTO001: CHARGE SPHERE  1    =    10.863849
+
+:NEC03: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+
+PW CHANGE     H    K    L      Current       Change    Residue
+:PTO001:      0    0    0  2.90662066E-02 -7.812E-05 -7.462E-05
+:PTO002:     -1   -1   -1  1.03465330E-02 -1.706E-03 -1.852E-03
+:PTO003:      0    0   -2 -1.74185778E-03 -1.651E-03 -1.685E-03
+:PTO004:      0   -2   -2 -4.25927284E-03  8.881E-04  8.997E-04
+:PTO005:     -1   -1   -3 -6.21575493E-03  1.973E-03  1.993E-03
+:PTO006:     -2   -2   -2 -1.32437693E-03  7.958E-04  7.928E-04
+:PTO007:      0    0   -4 -8.43611385E-04  3.405E-04  3.427E-04
+:PTO008:     -1   -3   -3 -2.12251495E-03  1.095E-03  1.093E-03
+:PTO009:      0   -2   -4 -2.00615023E-03  9.441E-04  9.426E-04
+:PTO010:     -2   -2   -4 -1.36620976E-03  5.543E-04  5.498E-04
+:PTO011:     -3   -3   -3 -3.52323509E-04  1.100E-04  1.083E-04
+:PTO012:     -1   -1   -5 -1.07943295E-03  3.217E-04  3.177E-04
+
+:ENE  : ********** TOTAL ENERGY IN Ry =         -485.64202137
+
+ Euler-Maclaurian Coulomb
+ Consistent 3/8+Simpson combinations at start/end
+ New Mode for Coulomb Integral
+ Extension of core to zero
+ LDM version in phi
+ Fifth-order quadrature in outwin
+ Lebedev-Laikov Grid in lapw0
+
+
+            ---------
+:ITE005:  5. ITERATION
+            ---------
+
+:NATO :    1 INDEPENDENT AND    1 TOTAL ATOMS IN UNITCELL
+       SUBSTANCE: blebleble                                                   
+
+       LATTICE                      = F   
+:POT  : POTENTIAL OPTION EX_PBE EC_PBE VX_PBE VC_PBE
+:LAT  : LATTICE CONSTANTS=  7.65245  7.65245  7.65245    1.571    1.571    1.571
+:VOL  : UNIT CELL VOLUME =     112.03168
+       MODE OF CALCULATION IS       = RELA
+       NON-SPINPOLARIZED CALCULATION
+:IFFT  : FFT-parameters:   60   60   60 Factor: 2.00
+
+
+   CONVERGENCE PARAMETER FOR PSEUDOCHARGE: NCON=  9
+   MAXIMAL VALUE OF RMT(JATOM)*ABSK(NKK) : RK  =23.90989
+
+
+:VKCOUL :  VK-COUL convergence: 0.141E-05
+ Lebedev grid of          350
+:VCOUL001 ATOMNUMBER=  1 Al      VCOUL-ZERO =  0.11527E+00
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.1418187E-03
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.1418187E-03
+:DEN  : DENSITY INTEGRAL  =          -226.29253132   (Ry)
+       ELS_POTENTIAL_AT Z=0 and Z=0.5:  -1.47224  -1.47224
+       ELS_POTENTIAL_AT Y=0 and Y=0.5:   0.00000   0.00000
+:VZERO:v0,v0c,v0x  -2.14738  -1.47224  -0.67514 v5,v5c,v5x  -2.14738  -1.47224  -0.67514
+:VZERY:v0,v0c,v0x  -0.70624   0.00000  -0.70624 v5,v5c,v5x  -0.70624   0.00000  -0.70624
+:VZERX:v0,v0c,v0x  -0.70624   0.00000  -0.70624 v5,v5c,v5x  -0.70624   0.00000  -0.70624
+:LMAX-WF:   10   Non-Spherical LMAX:   4
+
+          ATOMIC SPHERE DEPENDENT PARAMETERS FOR ATOM  Al        
+:e__0001: OVERALL ENERGY PARAMETER IS    0.3375
+          OVERALL BASIS SET ON ATOM IS LAPW
+:E1_0001: E( 1)=    0.3375
+             APW+lo
+:E1_0001: E( 1)=   -4.2534   E(BOTTOM)=   -4.297   E(TOP)=   -4.209  0  1   147
+             LOCAL ORBITAL
+:E0_0001: E( 0)=    0.3375
+             APW+lo
+
+       K=  0.000000  0.000000  0.000000            1
+:RKM  : MATRIX SIZE    72LOs:   7  RKM= 6.57  WEIGHT= 1.00  PGR:    
+       EIGENVALUES ARE:
+:EIG00001:      -4.2418825   -4.2418825   -4.2418825   -0.2836310    1.4577855
+:EIG00006:       1.4577855    1.4577855    1.5631938    1.5631938    1.5631938
+:EIG00011:       1.7387248    1.9564989    1.9564989
+       ********************************************************
+
+:KPT   :      NUMBER OF K-POINTS:    47
+:GAP (global)   :    0.0    Ry =     0.0   eV (metal)
+         Bandranges (emin - emax) and occupancy:
+:BAN00001:   1   -4.243614   -4.241883  2.00000000
+:BAN00002:   2   -4.242951   -4.241883  2.00000000
+:BAN00003:   3   -4.242647   -4.241883  2.00000000
+:BAN00004:   4   -0.283631    0.415075  2.00000000
+:BAN00005:   5    0.210281    1.457786  1.00000000
+:BAN00006:   6    0.537089    1.457786  0.00000000
+:BAN00007:   7    0.654297    1.509412  0.00000000
+:BAN00008:   8    0.940533    1.612766  0.00000000
+:BAN00009:   9    1.193964    1.914211  0.00000000
+:BAN00010:  10    1.563194    2.029188  0.00000000
+        Energy to separate low and high energystates:   -0.33363
+
+
+:NOE  : NUMBER OF ELECTRONS          =    9.000
+
+:FER  : F E R M I - ENERGY(TETRAH.M.)=   0.5357008282
+:GMA  : POTENTIAL AND CHARGE CUT-OFF  12.00 Ry**.5
+
+:POS001: ATOM    1 X,Y,Z = 0.00000 0.00000 0.00000  MULT= 1  ZZ= 13.000  Al        
+
+       LMMAX  5
+       LM=   0 0  4 0  4 4  6 0  6 4
+
+:CHA001: TOTAL VALENCE CHARGE INSIDE SPHERE   1 =   6.8653    (RMT=  2.0000 )
+:PCS001: PARTIAL CHARGES SPHERE =  1 S,P,D,F,      D-EG,D-T2G 
+:QTL001: 0.4477 6.3585 0.0571 0.0020 0.0000 0.0000 0.0000 0.0169 0.0403 0.0000 0.0000 0.0000
+        Q-s-low E-s-low   Q-p-low E-p-low   Q-d-low E-d-low   Q-f-low E-f-low
+:EPL001:  0.0000 10.0000    5.9878 -4.2426    0.0000 10.0000    0.0000 10.0000
+        Q-s-hi  E-s-hi    Q-p-hi  E-p-hi    Q-d-hi  E-d-hi    Q-f-hi  E-f-hi 
+:EPH001:  0.4477  0.1283    0.3707  0.2806    0.0571  0.3585    0.0020  0.3622
+
+:CHA  : TOTAL VALENCE CHARGE INSIDE UNIT CELL =       9.000000
+
+:SUM  : SUM OF EIGENVALUES =         -24.832069952
+
+
+        1.ATOM      Al                    2 CORE STATES
+:1S 001: 1S                -110.183745102 Ry
+:2S 001: 2S                  -7.074897845 Ry
+:CINT001 Core Integral Atom   1    3.99866201
+
+       DENSITY AT NUCLEUS
+        JATOM        VALENCE       SEMI-CORE          CORE           TOTAL
+:RTO001:   1        4.163060        0.000000     1487.034610     1491.197671
+     
+       CHARGES OF NEW CHARGE DENSITY
+:NTO   : INTERSTITIAL CHARGE =     2.134671
+:NPC   : INTERSTITIAL CHARGE =     1.119603
+:NTO001: CHARGE SPHERE  1    =    10.863991
+
+:NEC01: NUCLEAR AND ELECTRONIC CHARGE     13.00000    12.99866
+     
+       CHARGES OF OLD CHARGE DENSITY
+:OTO   : INTERSTITIAL CHARGE =     2.136151
+:OPC   : INTERSTITIAL CHARGE =     1.120185
+:OTO001: CHARGE SPHERE  1    =    10.863849
+
+:NEC02: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+     
+       CONVERGENCE TEST
+:DTO001: DIFFERENCE IN SPHERE  1 =  0.0012693
+
+:DIS  :  CHARGE DISTANCE       ( 0.0012693 for atom    1 spin 1)      0.0012693
+ 
+******************************************************
+* MULTISECANT MIXING VER9 RELEASE 10.8.2             *
+* Standard Mode with step bound                      *
+* Multisecant MSR1 Algorithm                         *
+* Regularization       2.000E-04                     *
+* Minimum Greed        1.000E-03                     *
+* Max Number of Memory Steps    8                    *
+******************************************************
+ 
+
+:FULLRMS/Atom   0.0012809705
+:PLANE:  PW TOTAL      1.1021 DISTAN   1.70E-04 %  1.54E-02
+:CHARG:  CLM/ATOM     72.0392 DISTAN   1.27E-03 %  1.76E-03
+
+Step History
+        Dmix         Dmixt        Red     Pred      Step      Lambda    MagAbs    Beta
+  1   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  2   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  3   3.7044E-01   1.8064E-01  7.91E-01  9.78E-01  2.11E-01  1.00E+00  4.07E-02  1.00E+00
+  4   6.1739E-01   3.9317E-01  3.87E-01  4.57E-01  5.89E-01  1.03E+00  8.97E-02  1.00E+00
+  5   8.2555E-01   8.2555E-01 -1.00E+00  5.62E-02  1.18E+00  1.03E+00  6.98E-02  1.00E+00
+:INFO :  Number of Memory Steps    4 Skipping    0
+
+:PREDicted Charge, CTotal, PW Trust   4.22E-02   4.22E-02   8.77E-03
+:PREDicted DMix, Beta, BLim           1.99E+01   9.99E-01   2.26E+01
+
+Eigenvalues, unscaled except for SY+YY with Slambda=   1.03893 Ylambda=   1.00000
+   #     SY Real       SY Imag         SS            YY        SY+YY Real     SY+YY Imag
+   1   1.59025E+00   0.00000E+00   1.53927E+00   1.67991E+00   3.33210E+00   0.00000E+00
+   2   3.26358E-01   0.00000E+00   3.27490E-01   3.25597E-01   6.64636E-01   0.00000E+00
+   3   1.02691E-03   0.00000E+00   6.19278E-04   1.83880E-03   2.91556E-03   0.00000E+00
+   4   1.75617E-04   0.00000E+00   1.60279E-04   1.74417E-04   3.51788E-04   0.00000E+00
+ 
+:INFO :  Singular value  3.332E+00 Weight  1.000E+00 Projection  8.500E-05
+:INFO :  Singular value  6.646E-01 Weight  1.000E+00 Projection -2.897E-05
+:INFO :  Singular value  2.921E-03 Weight  9.505E-01 Projection  2.075E-02
+:INFO :  Singular value  3.512E-04 Weight  2.173E-01 Projection -1.292E-02
+:RANK :  ACTIVE   3.17/4  =  79.20 % ; YY RANK   2.95/4  =  73.70 %
+:TRUST: Step 2.41E+01 Charge 4.31E-02 (e) CTO  6.08E-02 (e) PW  4.86E-02 (e)
+:DIRM :  MEMORY  4/8  RED  0.02 PRED  0.06 NEXT  0.50 BETA  1.00
+:DIRP :  |MSR1|= 1.721E-04 |PRATT|= 1.695E-04 ANGLE=   5.5 DEGREES
+:DIRQ :  |MSR1|= 8.971E-04 |PRATT|= 1.270E-03 ANGLE=   6.9 DEGREES
+:DIRT :  |MSR1|= 9.134E-04 |PRATT|= 1.281E-03 ANGLE=   7.6 DEGREES
+:MIX  :   MSE1   REGULARIZATION:  6.66E-04 GREED: 1.00000  Newton 1.00  0.7131                
+     
+       CHARGES OF MIXED CHARGE DENSITY
+:CTO   : INTERSTITIAL CHARGE =     2.135994
+:CPC   : INTERSTITIAL CHARGE =     1.120296
+:CTO001: CHARGE SPHERE  1    =    10.864006
+
+:NEC03: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+
+PW CHANGE     H    K    L      Current       Change    Residue
+:PTO001:      0    0    0  2.90657939E-02 -4.127E-07 -1.978E-07
+:PTO002:     -1   -1   -1  1.03565290E-02  9.996E-06  9.560E-06
+:PTO003:      0    0   -2 -1.74089779E-03  9.600E-07  1.787E-06
+:PTO004:      0   -2   -2 -4.26540389E-03 -6.131E-06 -6.402E-06
+:PTO005:     -1   -1   -3 -6.21365629E-03  2.099E-06  2.101E-06
+:PTO006:     -2   -2   -2 -1.31930576E-03  5.071E-06  5.085E-06
+:PTO007:      0    0   -4 -8.43700313E-04 -8.893E-08 -1.673E-07
+:PTO008:     -1   -3   -3 -2.11896033E-03  3.555E-06  3.347E-06
+:PTO009:      0   -2   -4 -2.00381693E-03  2.333E-06  2.112E-06
+:PTO010:     -2   -2   -4 -1.36424096E-03  1.969E-06  1.817E-06
+:PTO011:     -3   -3   -3 -3.51911231E-04  4.123E-07  3.748E-07
+:PTO012:     -1   -1   -5 -1.07887810E-03  5.548E-07  4.186E-07
+
+:ENE  : ********** TOTAL ENERGY IN Ry =         -485.64188717
+
+ Euler-Maclaurian Coulomb
+ Consistent 3/8+Simpson combinations at start/end
+ New Mode for Coulomb Integral
+ Extension of core to zero
+ LDM version in phi
+ Fifth-order quadrature in outwin
+ Lebedev-Laikov Grid in lapw0
+
+
+            ---------
+:ITE006:  6. ITERATION
+            ---------
+
+:NATO :    1 INDEPENDENT AND    1 TOTAL ATOMS IN UNITCELL
+       SUBSTANCE: blebleble                                                   
+
+       LATTICE                      = F   
+:POT  : POTENTIAL OPTION EX_PBE EC_PBE VX_PBE VC_PBE
+:LAT  : LATTICE CONSTANTS=  7.65245  7.65245  7.65245    1.571    1.571    1.571
+:VOL  : UNIT CELL VOLUME =     112.03168
+       MODE OF CALCULATION IS       = RELA
+       NON-SPINPOLARIZED CALCULATION
+:IFFT  : FFT-parameters:   60   60   60 Factor: 2.00
+
+
+   CONVERGENCE PARAMETER FOR PSEUDOCHARGE: NCON=  9
+   MAXIMAL VALUE OF RMT(JATOM)*ABSK(NKK) : RK  =23.90989
+
+
+:VKCOUL :  VK-COUL convergence: 0.141E-05
+ Lebedev grid of          350
+:VCOUL001 ATOMNUMBER=  1 Al      VCOUL-ZERO =  0.11529E+00
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.1426041E-03
+:FIT001: LUSE= 13 SIGMA OF V-XC FIT FOR ATOM  1  0.1426041E-03
+:DEN  : DENSITY INTEGRAL  =          -226.29113744   (Ry)
+       ELS_POTENTIAL_AT Z=0 and Z=0.5:  -1.47221  -1.47221
+       ELS_POTENTIAL_AT Y=0 and Y=0.5:   0.00000   0.00000
+:VZERO:v0,v0c,v0x  -2.14734  -1.47221  -0.67513 v5,v5c,v5x  -2.14734  -1.47221  -0.67513
+:VZERY:v0,v0c,v0x  -0.70623   0.00000  -0.70623 v5,v5c,v5x  -0.70623   0.00000  -0.70623
+:VZERX:v0,v0c,v0x  -0.70623   0.00000  -0.70623 v5,v5c,v5x  -0.70623   0.00000  -0.70623
+:LMAX-WF:   10   Non-Spherical LMAX:   4
+
+          ATOMIC SPHERE DEPENDENT PARAMETERS FOR ATOM  Al        
+:e__0001: OVERALL ENERGY PARAMETER IS    0.3363
+          OVERALL BASIS SET ON ATOM IS LAPW
+:E1_0001: E( 1)=    0.3363
+             APW+lo
+:E1_0001: E( 1)=   -4.2535   E(BOTTOM)=   -4.298   E(TOP)=   -4.209  0  1   156
+             LOCAL ORBITAL
+:E0_0001: E( 0)=    0.3363
+             APW+lo
+
+       K=  0.000000  0.000000  0.000000            1
+:RKM  : MATRIX SIZE    72LOs:   7  RKM= 6.57  WEIGHT= 1.00  PGR:    
+       EIGENVALUES ARE:
+:EIG00001:      -4.2419441   -4.2419441   -4.2419441   -0.2836317    1.4577920
+:EIG00006:       1.4577920    1.4577920    1.5631988    1.5631988    1.5631988
+:EIG00011:       1.7387292    1.9565200    1.9565200
+       ********************************************************
+
+:KPT   :      NUMBER OF K-POINTS:    47
+:GAP (global)   :    0.0    Ry =     0.0   eV (metal)
+         Bandranges (emin - emax) and occupancy:
+:BAN00001:   1   -4.243675   -4.241944  2.00000000
+:BAN00002:   2   -4.243013   -4.241944  2.00000000
+:BAN00003:   3   -4.242708   -4.241944  2.00000000
+:BAN00004:   4   -0.283632    0.415072  2.00000000
+:BAN00005:   5    0.210284    1.457792  1.00000000
+:BAN00006:   6    0.537087    1.457792  0.00000000
+:BAN00007:   7    0.654301    1.509419  0.00000000
+:BAN00008:   8    0.940530    1.612773  0.00000000
+:BAN00009:   9    1.193971    1.914224  0.00000000
+:BAN00010:  10    1.563199    2.029207  0.00000000
+        Energy to separate low and high energystates:   -0.33363
+
+
+:NOE  : NUMBER OF ELECTRONS          =    9.000
+
+:FER  : F E R M I - ENERGY(TETRAH.M.)=   0.5356993566
+:GMA  : POTENTIAL AND CHARGE CUT-OFF  12.00 Ry**.5
+
+:POS001: ATOM    1 X,Y,Z = 0.00000 0.00000 0.00000  MULT= 1  ZZ= 13.000  Al        
+
+       LMMAX  5
+       LM=   0 0  4 0  4 4  6 0  6 4
+
+:CHA001: TOTAL VALENCE CHARGE INSIDE SPHERE   1 =   6.8653    (RMT=  2.0000 )
+:PCS001: PARTIAL CHARGES SPHERE =  1 S,P,D,F,      D-EG,D-T2G 
+:QTL001: 0.4477 6.3585 0.0571 0.0020 0.0000 0.0000 0.0000 0.0169 0.0403 0.0000 0.0000 0.0000
+        Q-s-low E-s-low   Q-p-low E-p-low   Q-d-low E-d-low   Q-f-low E-f-low
+:EPL001:  0.0000 10.0000    5.9878 -4.2427    0.0000 10.0000    0.0000 10.0000
+        Q-s-hi  E-s-hi    Q-p-hi  E-p-hi    Q-d-hi  E-d-hi    Q-f-hi  E-f-hi 
+:EPH001:  0.4477  0.1283    0.3707  0.2806    0.0571  0.3585    0.0020  0.3622
+
+:CHA  : TOTAL VALENCE CHARGE INSIDE UNIT CELL =       9.000000
+
+:SUM  : SUM OF EIGENVALUES =         -24.832443047
+
+
+        1.ATOM      Al                    2 CORE STATES
+:1S 001: 1S                -110.184220090 Ry
+:2S 001: 2S                  -7.074933705 Ry
+:CINT001 Core Integral Atom   1    3.99866208
+
+       DENSITY AT NUCLEUS
+        JATOM        VALENCE       SEMI-CORE          CORE           TOTAL
+:RTO001:   1        4.162930        0.000000     1487.037284     1491.200214
+     
+       CHARGES OF NEW CHARGE DENSITY
+:NTO   : INTERSTITIAL CHARGE =     2.134684
+:NPC   : INTERSTITIAL CHARGE =     1.119572
+:NTO001: CHARGE SPHERE  1    =    10.863978
+
+:NEC01: NUCLEAR AND ELECTRONIC CHARGE     13.00000    12.99866
+     
+       CHARGES OF OLD CHARGE DENSITY
+:OTO   : INTERSTITIAL CHARGE =     2.135994
+:OPC   : INTERSTITIAL CHARGE =     1.120296
+:OTO001: CHARGE SPHERE  1    =    10.864006
+
+:NEC02: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+     
+       CONVERGENCE TEST
+:DTO001: DIFFERENCE IN SPHERE  1 =  0.0000697
+
+:DIS  :  CHARGE DISTANCE       ( 0.0000697 for atom    1 spin 1)      0.0000697
+ 
+******************************************************
+* MULTISECANT MIXING VER9 RELEASE 10.8.2             *
+* Standard Mode with step bound                      *
+* Multisecant MSR1 Algorithm                         *
+* Regularization       2.000E-04                     *
+* Minimum Greed        1.000E-03                     *
+* Max Number of Memory Steps    8                    *
+******************************************************
+ 
+
+:FULLRMS/Atom   0.0000751543
+:PLANE:  PW TOTAL      1.1021 DISTAN   2.80E-05 %  2.54E-03
+:CHARG:  CLM/ATOM     72.0388 DISTAN   6.98E-05 %  9.68E-05
+
+Step History
+        Dmix         Dmixt        Red     Pred      Step      Lambda    MagAbs    Beta
+  1   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  2   3.7044E-01   3.5000E-02  3.70E-01  1.00E+00  2.11E-01  1.00E+00  1.82E-02  1.00E+00
+  3   3.7044E-01   1.8064E-01  7.91E-01  9.78E-01  2.11E-01  1.00E+00  4.07E-02  1.00E+00
+  4   6.1739E-01   3.9317E-01  3.87E-01  4.57E-01  5.89E-01  1.03E+00  8.97E-02  1.00E+00
+  5   8.2555E-01   8.2555E-01  2.17E-02  5.62E-02  1.18E+00  1.03E+00  6.98E-02  1.00E+00
+  6   1.0000E+00   1.0000E+00 -1.00E+00  4.97E-01  2.41E+01  1.04E+00  3.09E-02  9.99E-01
+:INFO :  Number of Memory Steps    5 Skipping    0
+
+:PREDicted Charge, CTotal, PW Trust   4.27E-04   4.27E-04   4.87E-05
+:PREDicted DMix, Beta, BLim           9.13E+00   1.10E+00   6.48E+00
+
+Eigenvalues, unscaled except for SY+YY with Slambda=   1.05055 Ylambda=   1.00000
+   #     SY Real       SY Imag         SS            YY        SY+YY Real     SY+YY Imag
+   1   1.58505E+00   0.00000E+00   1.53984E+00   1.67234E+00   3.33681E+00   0.00000E+00
+   2   3.23890E-01   0.00000E+00   3.26836E-01   5.67971E-01   9.98755E-01   0.00000E+00
+   3   4.09256E-01   0.00000E+00   2.91659E-01   3.22708E-01   6.62827E-01   0.00000E+00
+   4   6.83790E-04   0.00000E+00   5.29262E-04   8.69350E-04   1.60330E-03   0.00000E+00
+   5   3.47459E-06   0.00000E+00   3.46562E-06   3.50027E-06   7.15694E-06   0.00000E+00
+ 
+:INFO :  Singular value  3.339E+00 Weight  1.000E+00 Projection -9.350E-06
+:INFO :  Singular value  9.983E-01 Weight  1.000E+00 Projection -4.140E-05
+:INFO :  Singular value  6.628E-01 Weight  1.000E+00 Projection  2.552E-05
+:INFO :  Singular value  1.603E-03 Weight  8.522E-01 Projection  1.635E-03
+:INFO :  Singular value  7.157E-06 Weight  1.149E-04 Projection -1.684E-06
+:RANK :  ACTIVE   3.85/5  =  77.05 % ; YY RANK   3.63/5  =  72.58 %
+:TRUST: Step 1.00E+02 Charge 2.17E-02 (e) CTO  3.50E-02 (e) PW  5.85E-02 (e)
+:DIRM :  MEMORY  5/8  RED  0.06 PRED  0.50 NEXT  0.41
+:DIRP :  |MSR1|= 2.647E-05 |PRATT|= 2.797E-05 ANGLE=   4.1 DEGREES
+:DIRQ :  |MSR1|= 5.078E-05 |PRATT|= 6.976E-05 ANGLE=  22.4 DEGREES
+:DIRT :  |MSR1|= 5.726E-05 |PRATT|= 7.515E-05 ANGLE=  21.2 DEGREES
+:MIX  :   MSR1   REGULARIZATION:  6.68E-04 GREED: 1.00000  Newton 1.00  0.7619                
+     
+       CHARGES OF MIXED CHARGE DENSITY
+:CTO   : INTERSTITIAL CHARGE =     2.136020
+:CPC   : INTERSTITIAL CHARGE =     1.120273
+:CTO001: CHARGE SPHERE  1    =    10.863980
+
+:NEC03: NUCLEAR AND ELECTRONIC CHARGE     13.00000    13.00000
+
+PW CHANGE     H    K    L      Current       Change    Residue
+:PTO001:      0    0    0  2.90658271E-02  3.314E-08  5.932E-08
+:PTO002:     -1   -1   -1  1.03546455E-02 -1.884E-06 -1.965E-06
+:PTO003:      0    0   -2 -1.74068642E-03  2.114E-07  3.367E-07
+:PTO004:      0   -2   -2 -4.26610618E-03 -7.023E-07 -7.389E-07
+:PTO005:     -1   -1   -3 -6.21345219E-03  2.041E-07  2.127E-07
+:PTO006:     -2   -2   -2 -1.31915889E-03  1.469E-07  1.486E-07
+:PTO007:      0    0   -4 -8.43724642E-04 -2.433E-08 -3.342E-08
+:PTO008:     -1   -3   -3 -2.11895848E-03  1.849E-09 -2.061E-08
+:PTO009:      0   -2   -4 -2.00383702E-03 -2.009E-08 -4.390E-08
+:PTO010:     -2   -2   -4 -1.36424988E-03 -8.913E-09 -2.441E-08
+:PTO011:     -3   -3   -3 -3.51913114E-04 -1.883E-09 -5.615E-09
+:PTO012:     -1   -1   -5 -1.07891321E-03 -3.511E-08 -4.955E-08
+
+:ENE  : ********** TOTAL ENERGY IN Ry =         -485.64188808
+

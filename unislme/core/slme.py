@@ -1,536 +1,306 @@
-"""Spectroscopic Limited Maximum Efficiency (SLME) and diode J-V solver."""
+"""Strict detailed-balance SLME and extended single-diode solver (SI units).
 
+Photon fluxes are per unit photon energy in Joules: [m^-2 s^-1 J^-1].
+
+* Hemispherical black-body photon flux
+      Phi_bb(E,T) = 2 pi E^2 / (h^3 c^2 [exp(E/kT) - 1])
+* Radiative saturation current (no extra pi):
+      J0_r = e * rear_emission_factor * int a(E) Phi_bb(E,T) dE
+* Total saturation current  J0 = J0_r / f_r  (f_r = ERE; Yu-Zunger
+      f_r = exp(-(Eg_da - Eg)/kT) or user ``fr_override``)
+* Extended diode
+      J(V) = J_ph - J0 [exp(e(V + J Rs)/(n kT)) - 1] - (V + J Rs)/Rsh
+"""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 from importlib import resources
-from pathlib import Path
-from typing import Literal, Union
 
 import numpy as np
-from scipy import constants, optimize
+from scipy import constants as C
+from scipy.optimize import brentq, minimize_scalar
+from scipy.special import lambertw
 
-from .optics import DirectionType, OpticalData, OpticalProperties, compute_optical_properties
+h, c, kB, q = C.h, C.c, C.k, C.e
+DEFAULT_GRID_EV = np.round(np.arange(0.005, 10.0 + 1e-12, 0.0005), 6)
 
-_TRAPEZOID = getattr(np, "trapezoid", None) or getattr(np, "trapz")
-
-BackReflectorType = Literal["ideal", "single_pass"]
-SpectrumType = Union[str, Path]
-
-_AM0_SOLAR_CONSTANT_W_M2 = 1361.0
-_AM0_TEMPERATURE_K = 5778.0
-_HC_EV_NM = (constants.h * constants.c / constants.e) * 1.0e9
-_KB_EV_PER_K = constants.k / constants.e
+SPECTRA = {
+    "am15g": ("am15g.csv", "ASTM G173-03 AM1.5G (global tilt)"),
+    "am0": ("am0.csv", "ASTM E490-00a AM0"),
+}
 
 
+@dataclass(frozen=True)
+class Spectrum:
+    key: str
+    label: str
+    wavelength_nm: np.ndarray
+    irradiance_w_m2_nm: np.ndarray
+    energy_ev: np.ndarray          # ascending
+    flux_per_j: np.ndarray         # m^-2 s^-1 J^-1, ascending energy
+    power_w_m2: float
+
+
+def _norm_key(name: str) -> str:
+    k = name.lower().replace(".", "").replace("_", "").replace("-", "").replace(" ", "")
+    return {"am15": "am15g", "g173": "am15g", "astmg173": "am15g", "e490": "am0", "astme490": "am0"}.get(k, k)
+
+
+@lru_cache(maxsize=None)
+def load_spectrum(name: str = "am15g") -> Spectrum:
+    key = _norm_key(name)
+    if key not in SPECTRA:
+        raise ValueError(f"unknown spectrum '{name}' (use 'am15g' or 'am0')")
+    fname, label = SPECTRA[key]
+    rows = []
+    with resources.files("unislme").joinpath("data", fname).open("r") as f:
+        for ln in f:
+            s = ln.strip()
+            if not s or s.startswith("#") or not (s[0].isdigit() or s[0] == "."):
+                continue
+            a, b = s.split(",")[:2]
+            rows.append((float(a), float(b)))
+    arr = np.array(rows)
+    wl, irr = arr[:, 0], arr[:, 1]
+    power = float(np.trapezoid(irr, wl))
+    lam = wl * 1e-9
+    flux = (irr * 1e9) * lam ** 3 / (h * c) ** 2   # Phi_E = I_lambda lambda^3/(hc)^2
+    E = h * c / lam / q
+    o = np.argsort(E)
+    return Spectrum(key, label, wl, irr, E[o], flux[o], power)
+
+
+def solar_flux_on_grid(grid_ev, spectrum: str = "am15g") -> np.ndarray:
+    s = load_spectrum(spectrum)
+    return np.interp(grid_ev, s.energy_ev, s.flux_per_j, left=0.0, right=0.0)
+
+
+def blackbody_photon_flux(energy_ev, temperature_k: float) -> np.ndarray:
+    """Hemispherical black-body photon flux [m^-2 s^-1 J^-1]."""
+    EJ = np.asarray(energy_ev, float) * q
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        out = 2.0 * np.pi * EJ ** 2 / (h ** 3 * c ** 2 * np.expm1(EJ / (kB * temperature_k)))
+    return np.nan_to_num(out, nan=0.0, posinf=0.0)
+
+
+def yu_zunger_fr(eg_ev: float | None, eg_da_ev: float | None, temperature_k: float) -> float:
+    if eg_ev is None or eg_da_ev is None:
+        return 1.0
+    d = max(float(eg_da_ev) - float(eg_ev), 0.0)
+    return float(np.exp(-d * q / (kB * temperature_k)))
+
+
+# --------------------------------------------------------------------------
+# diode solver
+# --------------------------------------------------------------------------
+def _solve_diode(jph, j0, T, n_id=1.0, rs=0.0, rsh=np.inf, n_jv=201):
+    """All currents in A/m^2, resistances in Ohm m^2."""
+    vt = n_id * kB * T / q
+    if jph <= 0:
+        return dict(voc=0.0, jsc=0.0, vmp=0.0, jmp=0.0, pmax=0.0, ff=0.0, V=np.zeros(1), J=np.zeros(1))
+    ideal_voc = vt * np.log1p(jph / j0)
+    shunt = np.isfinite(rsh)
+
+    def j_of_v(V):
+        if rs == 0.0:
+            return jph - j0 * np.expm1(min(V / vt, 700.0)) - (V / rsh if shunt else 0.0)
+
+        def f(J):
+            x = V + J * rs
+            return jph - j0 * np.expm1(min(x / vt, 700.0)) - (x / rsh if shunt else 0.0) - J
+
+        hi = jph + 1e-12
+        lo = min(-V / rs, 0.0) - abs(jph) - 1.0
+        while f(lo) < 0:
+            lo *= 2.0
+        return brentq(f, lo, hi, xtol=1e-12, rtol=1e-12, maxiter=500)
+
+    if shunt:
+        voc = brentq(lambda V: jph - j0 * np.expm1(min(V / vt, 700.0)) - V / rsh, 0.0, ideal_voc,
+                     xtol=1e-13) if ideal_voc > 0 else 0.0
+    else:
+        voc = ideal_voc
+    jsc = j_of_v(0.0)
+    if voc > 0:
+        res = minimize_scalar(lambda u: -u * j_of_v(u * voc), bounds=(0.0, 1.0), method="bounded",
+                              options={"xatol": 1e-10})
+        vmp = float(res.x * voc)
+    else:
+        vmp = 0.0
+    jmp = float(j_of_v(vmp))
+    pmax = vmp * jmp
+    V = np.linspace(0.0, voc, n_jv)
+    J = np.array([j_of_v(v) for v in V])
+    ff = pmax / (voc * jsc) if voc > 0 and jsc > 0 else 0.0
+    return dict(voc=float(voc), jsc=float(jsc), vmp=vmp, jmp=jmp, pmax=float(pmax), ff=float(ff), V=V, J=J)
+
+
+# --------------------------------------------------------------------------
+# results
+# --------------------------------------------------------------------------
 @dataclass
 class SLMEResult:
-    """Photovoltaic performance metrics and J-V curve generator for an absorber."""
-
     slme_percent: float
+    efficiency_percent: float
+    jph_ma_cm2: float
     jsc_ma_cm2: float
     voc_v: float
-    ff_percent: float
-    vm_v: float
-    jm_ma_cm2: float
-    j0_a_m2: float
+    ff: float
+    vmp_v: float
+    jmp_ma_cm2: float
+    pmax_w_m2: float
+    j0_rad_ma_cm2: float
+    j0_ma_cm2: float
     fr: float
-    p_in_w_m2: float
-    thickness_m: float = 1.0e-6
-    temperature_k: float = 300.0
-    eg: float = 0.0
-    eg_da: float = 0.0
-    j0_r_a_m2: float = 0.0
-    jsc_photo_ma_cm2: float = 0.0
-    rs_ohm_cm2: float = 0.0
-    rsh_ohm_cm2: float = float("inf")
-    back_reflector: str = "ideal"
-    include_reflectivity: bool = False
-    spectrum: str = "am15g"
+    pin_w_m2: float
+    thickness_um: float
+    temperature_k: float
+    spectrum: str
+    back_reflector: str
+    path_factor: float
+    rear_emission_factor: float
+    subgap_cutoff: bool
+    rs_ohm_cm2: float
+    rsh_ohm_cm2: float
+    n_id: float
+    front_reflectivity: bool
+    ideal: dict = field(default_factory=dict)
+    v_curve: np.ndarray = field(default_factory=lambda: np.zeros(0), repr=False)
+    j_curve_ma_cm2: np.ndarray = field(default_factory=lambda: np.zeros(0), repr=False)
 
-    def calculate_jv_curve(
-        self,
-        n_points: int = 200,
-        v_min: float = 0.0,
-        v_max: float | None = None,
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """Compute ``(voltage_v, current_ma_cm2, power_mw_cm2)`` across ``[v_min, v_max]``.
-
-        Parameters
-        ----------
-        n_points : int, default 200
-            Number of voltage sample points.
-        v_min : float, default 0.0
-            Minimum voltage in Volts.
-        v_max : float or None, default None
-            Maximum voltage in Volts; defaults to ``self.voc_v`` (or ``1.0`` if ``voc_v <= 0``).
-
-        Returns
-        -------
-        tuple of np.ndarray
-            ``(voltage_v, current_ma_cm2, power_mw_cm2)``.
-        """
-        if n_points < 2:
-            raise ValueError("n_points must be >= 2.")
-        upper_v = self.voc_v if v_max is None else float(v_max)
-        if upper_v <= v_min:
-            upper_v = v_min + max(self.voc_v, 0.5)
-        voltages = np.linspace(float(v_min), upper_v, int(n_points))
-
-        j_photo_a_m2 = self.jsc_photo_ma_cm2 * 10.0
-        j0_a_m2 = self.j0_a_m2
-        vt = _KB_EV_PER_K * self.temperature_k
-        rs_ohm_m2 = self.rs_ohm_cm2 * 1.0e-4
-        rsh_ohm_m2 = self.rsh_ohm_cm2 * 1.0e-4
-
-        if j_photo_a_m2 <= 0.0 or j0_a_m2 < 0.0:
-            zeros = np.zeros_like(voltages)
-            return voltages, zeros, zeros
-
-        j_a_m2 = _solve_diode_current_array(
-            voltages=voltages,
-            j_photo=j_photo_a_m2,
-            j0=j0_a_m2,
-            vt=vt,
-            rs=rs_ohm_m2,
-            rsh=rsh_ohm_m2,
-        )
-        j_ma_cm2 = j_a_m2 * 0.1
-        p_mw_cm2 = voltages * j_ma_cm2
-        return voltages, j_ma_cm2, p_mw_cm2
-
-
-def load_spectrum(spectrum: SpectrumType = "am15g") -> tuple[np.ndarray, np.ndarray, str]:
-    """Load solar irradiance spectrum as ``(wavelength_nm, irradiance_W_m2_nm, label)``.
-
-    Supports:
-    - ``"am15g"``: bundled official NREL ASTM G173-03 global tilt spectrum.
-    - ``"am0"``: analytical 5778 K blackbody scaled to 1361 W/m^2.
-    - Path to a custom two-column CSV file (``wavelength_nm,irradiance_W_m2_nm``).
-    """
-    if isinstance(spectrum, str):
-        key = spectrum.strip().lower()
-        if key == "am15g":
-            csv_path = resources.files("unislme").joinpath("data/am15g.csv")
-            with resources.as_file(csv_path) as p:
-                wl, irr = _read_spectrum_csv(Path(p))
-            return wl, irr, "am15g"
-        if key == "am0":
-            wl = np.linspace(150.0, 5000.0, 2400)
-            wl_m = wl * 1.0e-9
-            x = (constants.h * constants.c) / (wl_m * constants.k * _AM0_TEMPERATURE_K)
-            inv_expm1 = np.where(
-                x > 50.0,
-                np.exp(-np.minimum(x, 745.0)),
-                1.0 / np.expm1(np.maximum(x, 1e-12)),
-            )
-            # Planck spectral exitance W/(m^2 m) converted to per-nm via 1e-9
-            planck_per_nm = (2.0 * np.pi * constants.h * constants.c**2 / (wl_m**5)) * inv_expm1 * 1.0e-9
-            raw_power = float(_TRAPEZOID(planck_per_nm, wl))
-            irr = planck_per_nm * (_AM0_SOLAR_CONSTANT_W_M2 / raw_power)
-            return wl, irr, "am0"
-
-    path = Path(spectrum)
-    if not path.is_file():
-        raise FileNotFoundError(
-            f"Spectrum '{spectrum}' not recognized ('am15g', 'am0') and file does not exist."
-        )
-    wl, irr = _read_spectrum_csv(path)
-    return wl, irr, str(path)
-
-
-def _read_spectrum_csv(path: Path) -> tuple[np.ndarray, np.ndarray]:
-    """Read two-column CSV/whitespace spectrum file (wavelength_nm, irradiance_W_m2_nm)."""
-    rows: list[tuple[float, float]] = []
-    with path.open("r", encoding="utf-8") as fh:
-        for line in fh:
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            parts = stripped.replace(",", " ").split()
-            if len(parts) < 2:
-                continue
-            try:
-                wl = float(parts[0])
-                irr = float(parts[1])
-            except ValueError:
-                continue
-            if np.isfinite(wl) and np.isfinite(irr) and wl > 0.0:
-                rows.append((wl, max(irr, 0.0)))
-    if len(rows) < 2:
-        raise ValueError(f"Spectrum file '{path}' contains fewer than 2 valid rows.")
-    arr = np.asarray(rows, dtype=np.float64)
-    order = np.argsort(arr[:, 0])
-    arr = arr[order]
-    return arr[:, 0], arr[:, 1]
-
-
-def _blackbody_photon_flux_per_m(wl_m: np.ndarray, temperature_k: float) -> np.ndarray:
-    """Overflow-safe planar hemispherical blackbody photon flux [photons / (s * m^2 * m)]."""
-    x = (constants.h * constants.c) / (wl_m * constants.k * temperature_k)
-    inv_expm1 = np.where(
-        x > 50.0,
-        np.exp(-np.minimum(x, 745.0)),
-        1.0 / np.expm1(np.maximum(x, 1e-12)),
-    )
-    # 2 * pi * c / lambda^4 / (exp(hc/(lambda*k*T)) - 1)
-    return (2.0 * np.pi * constants.c / (wl_m**4)) * inv_expm1
-
-
-def _solve_diode_current_array(
-    voltages: np.ndarray,
-    j_photo: float,
-    j0: float,
-    vt: float,
-    rs: float,
-    rsh: float,
-) -> np.ndarray:
-    """Solve single-diode implicit J(V) for an array of terminal voltages (SI A/m^2)."""
-    if rs == 0.0 and np.isinf(rsh):
-        exp_arg = np.minimum(voltages / vt, 700.0)
-        return j_photo - j0 * np.expm1(exp_arg)
-    if rs == 0.0:
-        exp_arg = np.minimum(voltages / vt, 700.0)
-        return j_photo - j0 * np.expm1(exp_arg) - voltages / rsh
-
-    # Use internal junction voltage U = V + J * Rs where V(U) = U - J(U) * Rs.
-    u_oc = _find_open_circuit_voltage(j_photo, j0, vt, rsh)
-    j_out = np.empty_like(voltages, dtype=np.float64)
-
-    def v_minus_target(u: float, target_v: float) -> float:
-        j_u = j_photo - j0 * np.expm1(min(u / vt, 700.0)) - (u / rsh if np.isfinite(rsh) else 0.0)
-        return (u - j_u * rs) - target_v
-
-    # Maximum U needed if v_max > u_oc
-    max_v = float(np.max(voltages))
-    u_upper_bound = max(u_oc, max_v + j_photo * rs) + 1.0
-    # Clamp u_upper_bound so exp(u / vt) never explodes when solving beyond Voc
-    u_safe_max = min(u_upper_bound, vt * 650.0)
-
-    for idx, v_val in enumerate(voltages):
-        lo = min(0.0, float(v_val))
-        hi = max(u_oc, float(v_val) + max(j_photo, 0.0) * rs, 0.5)
-        hi = min(hi, u_safe_max)
-        while v_minus_target(lo, float(v_val)) > 0.0 and lo > -u_safe_max:
-            lo -= max(1.0, abs(lo))
-        while v_minus_target(hi, float(v_val)) < 0.0 and hi < u_safe_max:
-            hi = min(u_safe_max, hi + max(1.0, abs(hi)))
-        if v_minus_target(lo, float(v_val)) <= 0.0 <= v_minus_target(hi, float(v_val)):
-            u_sol = optimize.brentq(v_minus_target, lo, hi, args=(float(v_val),), xtol=1e-12)
-            j_out[idx] = (u_sol - float(v_val)) / rs
+    def to_dict(self, include_curves: bool = False) -> dict:
+        d = asdict(self)
+        if include_curves:
+            d["v_curve"] = self.v_curve.tolist()
+            d["j_curve_ma_cm2"] = self.j_curve_ma_cm2.tolist()
         else:
-            j_out[idx] = 0.0
-    return j_out
+            d.pop("v_curve")
+            d.pop("j_curve_ma_cm2")
+        d["ideal"] = {k: v for k, v in self.ideal.items() if k not in ("V", "J")}
+        return d
 
 
-def _find_open_circuit_voltage(j_photo: float, j0: float, vt: float, rsh: float) -> float:
-    """Find open-circuit voltage Voc (equals internal U_oc at J=0) in Volts."""
-    if j_photo <= 0.0:
-        return 0.0
-    if j0 <= 0.0:
-        if np.isfinite(rsh):
-            return j_photo * rsh
-        return 0.0
-
-    ratio = j_photo / j0
-    if np.isinf(rsh):
-        return float(vt * np.log1p(ratio))
-
-    # Bracket Voc between 0 and ideal Voc without shunt loss
-    u_ideal = float(vt * np.log1p(ratio))
-    u_hi = min(u_ideal, j_photo * rsh)
-    if u_hi <= 0.0:
-        return 0.0
-
-    def f_voc(u: float) -> float:
-        return j_photo - j0 * np.expm1(min(u / vt, 700.0)) - u / rsh
-
-    if f_voc(u_hi) >= 0.0:
-        return float(u_hi)
-    return float(optimize.brentq(f_voc, 0.0, u_hi, xtol=1e-13))
+def efficiency_from_absorptivity(grid_ev, a_abs, a_emit, temperature_k=300.0, *, spectrum="am15g",
+                                 fr=1.0, rear_emission_factor=1.0, rs_ohm_cm2=0.0,
+                                 rsh_ohm_cm2=np.inf, n_id=1.0, n_jv=201) -> dict:
+    """Detailed-balance solve from absorptivities (a_abs: sun, a_emit: thermal emission)."""
+    if not (0.0 < fr <= 1.0):
+        raise ValueError("fr (ERE) must lie in (0, 1]")
+    EJ = np.asarray(grid_ev) * q
+    phi_sun = solar_flux_on_grid(grid_ev, spectrum)
+    phi_bb = blackbody_photon_flux(grid_ev, temperature_k)
+    jph = q * np.trapezoid(a_abs * phi_sun, EJ)
+    j0r = q * rear_emission_factor * np.trapezoid(a_emit * phi_bb, EJ)
+    j0r = max(j0r, 1e-300)
+    j0 = j0r / fr
+    sol = _solve_diode(jph, j0, temperature_k, n_id, rs_ohm_cm2 * 1e-4, rsh_ohm_cm2 * 1e-4, n_jv)
+    pin = load_spectrum(spectrum).power_w_m2
+    sol.update(jph=jph, j0r=j0r, j0=j0, pin=pin, eta=100.0 * sol["pmax"] / pin)
+    return sol
 
 
-def _solve_mpp(
-    j_photo: float,
-    j0: float,
-    vt: float,
-    rs: float,
-    rsh: float,
-) -> tuple[float, float, float, float, float]:
-    """Solve ``(jsc_eff, voc, vm, jm, pmax)`` in SI units (A/m^2, V, W/m^2)."""
-    if j_photo <= 0.0:
-        return 0.0, 0.0, 0.0, 0.0, 0.0
-
-    voc = _find_open_circuit_voltage(j_photo, j0, vt, rsh)
-    if voc <= 0.0:
-        return 0.0, 0.0, 0.0, 0.0, 0.0
-
-    inv_rsh = (1.0 / rsh) if np.isfinite(rsh) else 0.0
-
-    def j_of_u(u: float) -> float:
-        return j_photo - j0 * np.expm1(min(u / vt, 700.0)) - u * inv_rsh
-
-    if rs == 0.0:
-        jsc_eff = j_photo
-        res = optimize.minimize_scalar(
-            lambda v: -(v * j_of_u(v)),
-            bounds=(0.0, voc),
-            method="bounded",
-            options={"xatol": 1e-12},
-        )
-        vm = float(res.x)
-        jm = float(j_of_u(vm))
-        pmax = max(vm * jm, 0.0)
-        return jsc_eff, voc, vm, jm, pmax
-
-    # With series resistance Rs > 0, find U_sc where V(U) = U - J(U)*Rs == 0
-    def v_of_u(u: float) -> float:
-        return u - j_of_u(u) * rs
-
-    if v_of_u(0.0) >= 0.0:
-        u_sc = 0.0
-    elif v_of_u(voc) <= 0.0:
-        u_sc = voc
-    else:
-        u_sc = float(optimize.brentq(v_of_u, 0.0, voc, xtol=1e-13))
-
-    jsc_eff = max(0.0, float(j_of_u(u_sc)))
-    if u_sc >= voc:
-        return jsc_eff, voc, 0.0, jsc_eff, 0.0
-
-    res = optimize.minimize_scalar(
-        lambda u: -(v_of_u(u) * j_of_u(u)),
-        bounds=(u_sc, voc),
-        method="bounded",
-        options={"xatol": 1e-12},
-    )
-    u_m = float(res.x)
-    vm = max(0.0, float(v_of_u(u_m)))
-    jm = max(0.0, float(j_of_u(u_m)))
-    pmax = max(vm * jm, 0.0)
-    return jsc_eff, voc, vm, jm, pmax
+def _grid_alpha(energy_ev, alpha_cm, grid, eg_ev, subgap_cutoff):
+    a = np.interp(grid, energy_ev, alpha_cm, left=0.0, right=0.0)
+    if subgap_cutoff:
+        if eg_ev is None:
+            raise ValueError("subgap_cutoff=True requires eg_ev")
+        a = np.where(grid < eg_ev, 0.0, a)
+    return a
 
 
-def calculate_slme(
-    data: OpticalData | OpticalProperties,
-    thickness_m: float = 1.0e-6,
-    temperature_k: float = 300.0,
-    direction: DirectionType = "iso",
-    scissor_ev: float = 0.0,
-    shift_gaps: bool = True,
-    back_reflector: BackReflectorType = "ideal",
-    include_reflectivity: bool = False,
-    fr_override: float | None = None,
-    rs_ohm_cm2: float = 0.0,
-    rsh_ohm_cm2: float = float("inf"),
-    spectrum: SpectrumType = "am15g",
-    eg_override: float | None = None,
-    eg_da_override: float | None = None,
-) -> SLMEResult:
-    """Calculate the Spectroscopic Limited Maximum Efficiency (Yu & Zunger, 2012).
+def calculate_slme(energy_ev, alpha_cm, thickness_um: float, temperature_k: float = 300.0,
+                   eg_ev: float | None = None, eg_da_ev: float | None = None, *,
+                   spectrum: str = "am15g", fr_override: float | None = None, use_yu_zunger: bool = True,
+                   subgap_cutoff: bool = True, back_reflector: str = "ideal",
+                   rear_emission_factor: float | None = None, reflectivity=None,
+                   rs_ohm_cm2: float = 0.0, rsh_ohm_cm2: float = np.inf, n_id: float = 1.0,
+                   grid=None, n_jv: int = 201) -> SLMEResult:
+    """SLME (ideal) + extended device efficiency for an absorber of thickness L.
 
-    Parameters
-    ----------
-    data : OpticalData or OpticalProperties
-        Validated or raw dielectric/optical dataset.
-    thickness_m : float, default 1.0e-6
-        Absorber thickness in meters.
-    temperature_k : float, default 300.0
-        Device temperature in Kelvin.
-    direction : {'iso', 'x', 'y', 'z'}, default 'iso'
-        Crystallographic direction (ignored if ``data`` is already ``OpticalProperties``).
-    scissor_ev : float, default 0.0
-        Rigid energy shift in eV applied when ``data`` is ``OpticalData``.
-    shift_gaps : bool, default True
-        Whether ``scissor_ev`` shifts ``eg`` and ``eg_da`` alongside the spectrum.
-    back_reflector : {'ideal', 'single_pass'}, default 'ideal'
-        Path-length factor: ``2`` for ideal Lambertian/specular back reflector or
-        ``1`` for single-pass transmission.
-    include_reflectivity : bool, default False
-        Include normal-incidence front-surface reflection loss ``(1 - R(E))``.
-    fr_override : float or None, default None
-        Optional manual radiative recombination fraction (ERE) in ``(0, 1]``.
-    rs_ohm_cm2 : float, default 0.0
-        Series resistance in ``Ohm*cm^2``.
-    rsh_ohm_cm2 : float, default inf
-        Shunt resistance in ``Ohm*cm^2``.
-    spectrum : {'am15g', 'am0'} or Path/str, default 'am15g'
-        Incident solar spectrum identifier or path to custom two-column CSV.
-    eg_override : float or None, default None
-        Optional override for fundamental gap ``eg`` (eV) after optical preprocessing.
-    eg_da_override : float or None, default None
-        Optional override for direct-allowed gap ``eg_da`` (eV) after optical preprocessing.
+    ``slme_percent``      : ideal SLME (Rs=0, Rsh=inf, n=1, R=0, ideal mirror, same f_r)
+    ``efficiency_percent``: device efficiency with the requested non-idealities
     """
-    if thickness_m < 0.0 or not np.isfinite(thickness_m):
-        raise ValueError(f"thickness_m must be finite and >= 0, got {thickness_m}.")
-    if temperature_k <= 0.0 or not np.isfinite(temperature_k):
-        raise ValueError(f"temperature_k must be positive and finite, got {temperature_k}.")
-    if rs_ohm_cm2 < 0.0 or not np.isfinite(rs_ohm_cm2):
-        raise ValueError(f"rs_ohm_cm2 must be finite and >= 0, got {rs_ohm_cm2}.")
-    if rsh_ohm_cm2 <= 0.0 or np.isnan(rsh_ohm_cm2):
-        raise ValueError(f"rsh_ohm_cm2 must be > 0 (or inf), got {rsh_ohm_cm2}.")
-
-    br_key = back_reflector.lower()
-    if br_key == "ideal":
-        pass_factor = 2.0
-    elif br_key == "single_pass":
-        pass_factor = 1.0
-    else:
-        raise ValueError(
-            f"Invalid back_reflector '{back_reflector}'. Expected 'ideal' or 'single_pass'."
-        )
-
-    if isinstance(data, OpticalProperties):
-        props = data
-    else:
-        props = compute_optical_properties(
-            data,
-            direction=direction,
-            scissor_ev=scissor_ev,
-            shift_gaps=shift_gaps,
-        )
-
-    eg = float(props.eg if eg_override is None else eg_override)
-    eg_da = float(props.eg_da if eg_da_override is None else eg_da_override)
-    if eg < 0.0 or eg_da < 0.0:
-        raise ValueError(f"Band gaps must be >= 0, got eg={eg}, eg_da={eg_da}.")
-    if eg_da < eg:
-        eg_da = eg
-
+    grid = DEFAULT_GRID_EV if grid is None else np.asarray(grid, float)
+    if back_reflector not in ("ideal", "single_pass"):
+        raise ValueError("back_reflector must be 'ideal' or 'single_pass'")
     if fr_override is not None:
+        if not (0.0 < fr_override <= 1.0):
+            raise ValueError("fr_override must lie in (0, 1]")
         fr = float(fr_override)
-        if not (0.0 < fr <= 1.0) or not np.isfinite(fr):
-            raise ValueError(f"fr_override must satisfy 0 < fr <= 1, got {fr_override}.")
     else:
-        delta_g = max(0.0, eg_da - eg)
-        exponent = -delta_g / (_KB_EV_PER_K * temperature_k)
-        fr = float(np.exp(max(exponent, -745.0)))
+        fr = yu_zunger_fr(eg_ev, eg_da_ev, temperature_k) if use_yu_zunger else 1.0
+    alpha = _grid_alpha(np.asarray(energy_ev, float), np.asarray(alpha_cm, float), grid, eg_ev, subgap_cutoff)
+    aL = alpha * thickness_um * 1e-4
 
-    wl_nm, irr_w_m2_nm, spec_label = load_spectrum(spectrum)
-    p_in_w_m2 = float(_TRAPEZOID(irr_w_m2_nm, wl_nm))
-
-    # Build integration wavelength grid including exact band-edge threshold lambda_g
-    # so sharp alpha(E < eg) = 0 discontinuities are integrated accurately.
-    wl_min, wl_max = float(wl_nm[0]), float(wl_nm[-1])
-    if eg > 0.0:
-        lambda_g_nm = _HC_EV_NM / eg
-        extra_pts: list[float] = []
-        if wl_min < lambda_g_nm < wl_max:
-            eps_wl = max(1.0e-5 * lambda_g_nm, 1.0e-5)
-            if lambda_g_nm - eps_wl > wl_min:
-                extra_pts.append(lambda_g_nm - eps_wl)
-            extra_pts.append(lambda_g_nm)
-            if lambda_g_nm + eps_wl < wl_max:
-                extra_pts.append(lambda_g_nm + eps_wl)
-        if extra_pts:
-            wl_grid_nm = np.unique(np.concatenate([wl_nm, np.asarray(extra_pts)]))
-        else:
-            wl_grid_nm = wl_nm
-    else:
-        wl_grid_nm = wl_nm
-
-    irr_grid = np.interp(wl_grid_nm, wl_nm, irr_w_m2_nm)
-    wl_grid_m = wl_grid_nm * 1.0e-9
-    photon_energy_ev = _HC_EV_NM / wl_grid_nm
-
-    # Interpolate absorption coefficient alpha(E) and reflectivity R(E) onto photon energies
-    alpha_interp = np.interp(
-        photon_energy_ev,
-        props.energy,
-        props.alpha_m,
-        left=float(props.alpha_m[0]),
-        right=float(props.alpha_m[-1]),
-    )
-    # Zero out sub-bandgap DFT smearing below fundamental gap eg
-    if eg > 0.0:
-        alpha_interp = np.where(photon_energy_ev >= eg, alpha_interp, 0.0)
-
-    absorptivity = -np.expm1(-pass_factor * np.maximum(alpha_interp, 0.0) * thickness_m)
-    if include_reflectivity:
-        refl_interp = np.interp(
-            photon_energy_ev,
-            props.energy,
-            props.reflectivity,
-            left=float(props.reflectivity[0]),
-            right=float(props.reflectivity[-1]),
-        )
-        absorptivity = absorptivity * np.clip(1.0 - refl_interp, 0.0, 1.0)
-
-    # Solar photon flux per nm: I(W/m^2/nm) * (lambda_m / (h * c))
-    solar_flux_per_nm = irr_grid * (wl_grid_m / (constants.h * constants.c))
-    jsc_photo_a_m2 = float(constants.e * _TRAPEZOID(solar_flux_per_nm * absorptivity, wl_grid_nm))
-
-    # Radiative recombination dark current J0_r in A/m^2
-    # Also handle blackbody emission above max spectrum wavelength if eg is very small
-    bb_flux_per_m = _blackbody_photon_flux_per_m(wl_grid_m, temperature_k)
-    j0_r_a_m2 = float(constants.e * _TRAPEZOID(bb_flux_per_m * absorptivity, wl_grid_m))
-
-    if eg > 0.0 and (_HC_EV_NM / eg) > wl_max:
-        # Extend blackbody emission integration cleanly up to lambda_g
-        ext_wl_nm = np.linspace(wl_max, _HC_EV_NM / eg, 500)
-        ext_wl_m = ext_wl_nm * 1.0e-9
-        ext_e = _HC_EV_NM / ext_wl_nm
-        ext_alpha = np.interp(
-            ext_e, props.energy, props.alpha_m,
-            left=float(props.alpha_m[0]), right=float(props.alpha_m[-1]),
-        )
-        ext_alpha = np.where(ext_e >= eg, ext_alpha, 0.0)
-        ext_abs = -np.expm1(-pass_factor * np.maximum(ext_alpha, 0.0) * thickness_m)
-        if include_reflectivity:
-            ext_r = np.interp(
-                ext_e, props.energy, props.reflectivity,
-                left=float(props.reflectivity[0]), right=float(props.reflectivity[-1]),
-            )
-            ext_abs = ext_abs * np.clip(1.0 - ext_r, 0.0, 1.0)
-        ext_bb = _blackbody_photon_flux_per_m(ext_wl_m, temperature_k)
-        j0_r_a_m2 += float(constants.e * _TRAPEZOID(ext_bb * ext_abs, ext_wl_m))
-
-    if j0_r_a_m2 > 0.0 and fr > 0.0:
-        j0_a_m2 = j0_r_a_m2 / fr
-    else:
-        j0_a_m2 = 0.0
-
-    vt = _KB_EV_PER_K * temperature_k
-    rs_ohm_m2 = rs_ohm_cm2 * 1.0e-4
-    rsh_ohm_m2 = rsh_ohm_cm2 * 1.0e-4
-
-    jsc_eff_a_m2, voc_v, vm_v, jm_a_m2, p_max_w_m2 = _solve_mpp(
-        j_photo=jsc_photo_a_m2,
-        j0=j0_a_m2,
-        vt=vt,
-        rs=rs_ohm_m2,
-        rsh=rsh_ohm_m2,
-    )
-
-    slme_percent = 100.0 * (p_max_w_m2 / p_in_w_m2) if p_in_w_m2 > 0.0 else 0.0
-    jsc_ma_cm2 = jsc_eff_a_m2 * 0.1
-    jm_ma_cm2 = jm_a_m2 * 0.1
-    jsc_photo_ma_cm2 = jsc_photo_a_m2 * 0.1
-    ff_percent = (
-        100.0 * (p_max_w_m2 / (jsc_eff_a_m2 * voc_v))
-        if (jsc_eff_a_m2 > 0.0 and voc_v > 0.0)
-        else 0.0
-    )
-
+    # ideal SLME reference
+    a_ideal = -np.expm1(-2.0 * aL)
+    ideal = efficiency_from_absorptivity(grid, a_ideal, a_ideal, temperature_k, spectrum=spectrum, fr=fr,
+                                         rear_emission_factor=1.0, n_jv=n_jv)
+    # device
+    path = 2.0 if back_reflector == "ideal" else 1.0
+    if rear_emission_factor is None:
+        rear_emission_factor = 1.0 if back_reflector == "ideal" else 2.0
+    R = 0.0 if reflectivity is None else np.clip(
+        np.interp(grid, np.asarray(energy_ev, float), np.asarray(reflectivity, float)), 0.0, 1.0)
+    a_dev = (1.0 - R) * -np.expm1(-path * aL)
+    ideal_device = (back_reflector == "ideal" and reflectivity is None and rs_ohm_cm2 == 0.0
+                    and not np.isfinite(rsh_ohm_cm2) and n_id == 1.0 and rear_emission_factor == 1.0)
+    dev = ideal if ideal_device else efficiency_from_absorptivity(
+        grid, a_dev, a_dev, temperature_k, spectrum=spectrum, fr=fr,
+        rear_emission_factor=rear_emission_factor, rs_ohm_cm2=rs_ohm_cm2, rsh_ohm_cm2=rsh_ohm_cm2,
+        n_id=n_id, n_jv=n_jv)
+    ideal_summary = {"slme_percent": ideal["eta"], "jph_ma_cm2": ideal["jph"] / 10, "jsc_ma_cm2": ideal["jsc"] / 10,
+                     "voc_v": ideal["voc"], "ff": ideal["ff"], "j0_ma_cm2": ideal["j0"] / 10,
+                     "V": ideal["V"], "J": ideal["J"] / 10}
     return SLMEResult(
-        slme_percent=float(slme_percent),
-        jsc_ma_cm2=float(jsc_ma_cm2),
-        voc_v=float(voc_v),
-        ff_percent=float(ff_percent),
-        vm_v=float(vm_v),
-        jm_ma_cm2=float(jm_ma_cm2),
-        j0_a_m2=float(j0_a_m2),
-        fr=float(fr),
-        p_in_w_m2=float(p_in_w_m2),
-        thickness_m=float(thickness_m),
-        temperature_k=float(temperature_k),
-        eg=float(eg),
-        eg_da=float(eg_da),
-        j0_r_a_m2=float(j0_r_a_m2),
-        jsc_photo_ma_cm2=float(jsc_photo_ma_cm2),
-        rs_ohm_cm2=float(rs_ohm_cm2),
-        rsh_ohm_cm2=float(rsh_ohm_cm2),
-        back_reflector=br_key,
-        include_reflectivity=bool(include_reflectivity),
-        spectrum=spec_label,
-    )
+        slme_percent=ideal["eta"], efficiency_percent=dev["eta"], jph_ma_cm2=dev["jph"] / 10,
+        jsc_ma_cm2=dev["jsc"] / 10, voc_v=dev["voc"], ff=dev["ff"], vmp_v=dev["vmp"], jmp_ma_cm2=dev["jmp"] / 10,
+        pmax_w_m2=dev["pmax"], j0_rad_ma_cm2=dev["j0r"] / 10, j0_ma_cm2=dev["j0"] / 10, fr=fr,
+        pin_w_m2=dev["pin"], thickness_um=float(thickness_um), temperature_k=float(temperature_k),
+        spectrum=load_spectrum(spectrum).label, back_reflector=back_reflector, path_factor=path,
+        rear_emission_factor=float(rear_emission_factor), subgap_cutoff=bool(subgap_cutoff),
+        rs_ohm_cm2=float(rs_ohm_cm2), rsh_ohm_cm2=float(rsh_ohm_cm2), n_id=float(n_id),
+        front_reflectivity=reflectivity is not None, ideal=ideal_summary,
+        v_curve=dev["V"], j_curve_ma_cm2=dev["J"] / 10)
+
+
+# --------------------------------------------------------------------------
+# Shockley-Queisser
+# --------------------------------------------------------------------------
+def sq_limit_numeric(eg_ev: float, temperature_k: float = 300.0, spectrum: str = "am15g", grid=None) -> dict:
+    """SQ limit through the general numerical engine (step absorptivity on the grid)."""
+    grid = DEFAULT_GRID_EV if grid is None else grid
+    a = (grid >= eg_ev).astype(float)
+    s = efficiency_from_absorptivity(grid, a, a, temperature_k, spectrum=spectrum)
+    return {"eta": s["eta"], "jsc_ma_cm2": s["jsc"] / 10, "voc_v": s["voc"], "ff": s["ff"], "j0_ma_cm2": s["j0"] / 10}
+
+
+def sq_limit_analytic(eg_ev: float, temperature_k: float = 300.0, spectrum: str = "am15g", nterms: int = 400) -> dict:
+    """Semi-analytical SQ reference.
+
+    J_sc: exact piecewise-linear integration of the native ASTM table up to lambda_g = hc/Eg.
+    J_0 : closed-form polylog series of the hemispherical black-body integral.
+    P_max: Lambert-W closed form.
+    """
+    s = load_spectrum(spectrum)
+    lam_g = h * c / (eg_ev * q) * 1e9
+    wl, irr = s.wavelength_nm, s.irradiance_w_m2_nm
+    phi_l = irr * (wl * 1e-9) / (h * c)  # photons m^-2 s^-1 nm^-1
+    m = wl < lam_g
+    x = np.append(wl[m], lam_g)
+    y = np.append(phi_l[m], np.interp(lam_g, wl, phi_l))
+    jsc = q * np.trapezoid(y, x)
+    kT = kB * temperature_k
+    xg = eg_ev * q / kT
+    k = np.arange(1, nterms + 1)
+    series = np.sum(np.exp(-k * xg) * (xg ** 2 / k + 2 * xg / k ** 2 + 2 / k ** 3))
+    j0 = q * 2 * np.pi * kT ** 3 / (h ** 3 * c ** 2) * series
+    vt = kT / q
+    voc = vt * np.log1p(jsc / j0)
+    w = np.real(lambertw(np.e * (1 + jsc / j0)))
+    vmp = vt * (w - 1)
+    jmp = jsc - j0 * np.expm1(vmp / vt)
+    pmax = vmp * jmp
+    return {"eta": 100 * pmax / s.power_w_m2, "jsc_ma_cm2": jsc / 10, "voc_v": voc,
+            "ff": pmax / (voc * jsc), "j0_ma_cm2": j0 / 10}
